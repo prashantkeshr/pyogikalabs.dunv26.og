@@ -46,24 +46,25 @@
   <text x="108" y="250" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="800" fill="#ffffff" letter-spacing="-2">Prayogika</text>
 
   <!-- Tagline -->
-  <text x="108" y="310" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="400" fill="#94a3b8">Free Interactive Science Labs</text>
+  <text x="108" y="310" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="400" fill="#94a3b8">Free Interactive Science &amp; Engineering Labs</text>
 
   <!-- Accent line -->
-  <rect x="108" y="335" width="420" height="3" fill="url(#accent)" rx="1.5"/>
+  <rect x="108" y="335" width="500" height="3" fill="url(#accent)" rx="1.5"/>
 
   <!-- Description -->
-  <text x="108" y="385" font-family="system-ui, -apple-system, sans-serif" font-size="22" fill="#64748b">24 labs · Physics · Chemistry · Biology · Maths</text>
-  <text x="108" y="420" font-family="system-ui, -apple-system, sans-serif" font-size="22" fill="#64748b">IGCSE · CBSE · JEE · NEET · IB · No login required</text>
+  <text x="108" y="383" font-family="system-ui, -apple-system, sans-serif" font-size="21" fill="#64748b">40 labs · Physics · Chemistry · Biology · Maths</text>
+  <text x="108" y="414" font-family="system-ui, -apple-system, sans-serif" font-size="21" fill="#64748b">Mech Eng · Electrical Eng · B.Tech · Diploma</text>
+  <text x="108" y="445" font-family="system-ui, -apple-system, sans-serif" font-size="21" fill="#64748b">CBSE · JEE · NEET · IGCSE · IB · No login</text>
 
   <!-- Feature pills -->
-  <rect x="108" y="450" width="140" height="38" rx="19" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="178" y="474" font-family="system-ui, sans-serif" font-size="16" fill="#60a5fa" text-anchor="middle">3D Simulations</text>
+  <rect x="108" y="468" width="140" height="38" rx="19" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="178" y="492" font-family="system-ui, sans-serif" font-size="16" fill="#60a5fa" text-anchor="middle">3D Simulations</text>
 
-  <rect x="262" y="450" width="140" height="38" rx="19" fill="#1a2e1a" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="332" y="474" font-family="system-ui, sans-serif" font-size="16" fill="#4ade80" text-anchor="middle">Lab Reports</text>
+  <rect x="262" y="468" width="140" height="38" rx="19" fill="#1a2e1a" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="332" y="492" font-family="system-ui, sans-serif" font-size="16" fill="#4ade80" text-anchor="middle">Lab Reports</text>
 
-  <rect x="416" y="450" width="120" height="38" rx="19" fill="#2a1a0a" stroke="#f97316" stroke-width="1.5"/>
-  <text x="476" y="474" font-family="system-ui, sans-serif" font-size="16" fill="#fb923c" text-anchor="middle">100% Free</text>
+  <rect x="416" y="468" width="120" height="38" rx="19" fill="#2a1a0a" stroke="#f97316" stroke-width="1.5"/>
+  <text x="476" y="492" font-family="system-ui, sans-serif" font-size="16" fill="#fb923c" text-anchor="middle">100% Free</text>
 
   <!-- Right side: molecule decoration -->
   <g transform="translate(850, 315)" opacity="0.85">

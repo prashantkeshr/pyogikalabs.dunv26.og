@@ -31,6 +31,23 @@ const SIMS: Record<string, React.LazyExoticComponent<() => React.ReactElement>> 
   'rate-of-reaction':       lazy(() => import('@/components/sims/RateOfReactionSim')),
   'rusting':                lazy(() => import('@/components/sims/RustingSim')),
   'balancing-equations':    lazy(() => import('@/components/sims/BalancingEqSim')),
+  // Phase 2 labs
+  'optics-ray':             lazy(() => import('@/components/sims/OpticsRaySim')),
+  'cell-osmosis':           lazy(() => import('@/components/sims/OsmosisSim')),
+  'photosynthesis':         lazy(() => import('@/components/sims/PhotosynthesisSim')),
+  'gas-laws':               lazy(() => import('@/components/sims/GasLawsSim')),
+  'magnetic-field':         lazy(() => import('@/components/sims/MagneticFieldSim')),
+  'doppler-effect':         lazy(() => import('@/components/sims/DopplerSim')),
+  'enzyme-kinetics':        lazy(() => import('@/components/sims/EnzymeKineticsSim')),
+  'reaction-rates':         lazy(() => import('@/components/sims/ReactionRatesSim')),
+  'galvanic-cell':          lazy(() => import('@/components/sims/GalvanicCellSim')),
+  'capacitor':              lazy(() => import('@/components/sims/CapacitorSim')),
+  'function-plotter':       lazy(() => import('@/components/sims/FunctionPlotterSim')),
+  'statistics-viz':         lazy(() => import('@/components/sims/StatisticsVizSim')),
+  'geometry-explorer':      lazy(() => import('@/components/sims/GeometrySim')),
+  'mitosis':                lazy(() => import('@/components/sims/MitosisSim')),
+  'genetics-punnett':       lazy(() => import('@/components/sims/GeneticsPunnettSim')),
+  'vector-fields':          lazy(() => import('@/components/sims/VectorFieldsSim')),
 };
 
 const SUBJECT_COLORS: Record<string, string> = {

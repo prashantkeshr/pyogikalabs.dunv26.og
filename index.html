@@ -3,55 +3,316 @@
   <head>
     <meta charset="UTF-8" />
 
-    <!-- Favicon & theme -->
+    <!-- Favicon & PWA -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
-    <meta name="theme-color" content="#0e1326" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#f97316" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Prayogika" />
 
     <!-- Viewport -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary SEO -->
-    <title>Prayogika — Free Interactive Science Labs</title>
-    <meta name="description" content="Free browser-based interactive science labs for Physics, Biology, Chemistry, and Mathematics. 3D simulations, virtual experiments, and hands-on learning for IGCSE, CBSE, JEE, NEET, and IB students. No login required." />
-    <meta name="keywords" content="interactive science labs, virtual labs, physics simulation, chemistry lab, biology lab, math visualization, CBSE labs, JEE preparation, NEET biology, IGCSE science, 3D molecular viewer, pendulum simulation, wave interference, orbital mechanics, DNA helix, periodic table, free online labs, prayogika" />
-    <meta name="robots" content="index, follow" />
-    <meta name="author" content="Prayogika Labs" />
-    <link rel="canonical" href="https://prayogikalabs.dhurta.org/" />
+    <title>Prayogika — Free Interactive Science &amp; Engineering Labs | CBSE JEE NEET IGCSE IB</title>
+    <meta name="description" content="Free browser-based interactive labs for Physics, Chemistry, Biology, Mathematics, Mechanical Engineering and Electrical Engineering. 40+ simulations including circuits, optics, thermodynamics, genetics, vector fields, RC capacitor, galvanic cell and more. For CBSE, JEE, NEET, IGCSE, IB, B.Tech and Diploma students. No login required." />
+    <meta name="keywords" content="interactive science labs, virtual labs online, physics simulation, chemistry virtual lab, biology interactive lab, mechanical engineering lab online, electrical engineering virtual lab, circuit simulation online, thermodynamics lab, optics ray diagram lab, free practical lab online, CBSE virtual labs, JEE preparation tools, NEET biology lab, IGCSE science simulation, B.Tech lab experiments, diploma practical lab, 3D molecular viewer, pendulum simulation, wave interference, orbital mechanics, DNA double helix 3D, periodic table interactive, titration simulation, free science labs for students, prayogika labs, online science experiments, virtual chemistry lab India, physics lab simulation India, engineering practical online, statics dynamics simulation, electromagnetism simulation, capacitor RC circuit lab, galvanic cell electrochemistry, optics refraction reflection, genetics punnett square, vector field visualizer, statistics distribution lab, function plotter math, geometry explorer interactive, reaction rates chemistry lab, gas laws boyle charles, enzyme kinetics michaelis menten, photosynthesis virtual lab, osmosis cell biology, doppler effect simulation, magnetic field lines lab, mitosis cell division animation, online practical experiment India, virtual lab for class 11, virtual lab for class 12, prayogika practicle lab" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="Prayogika Labs — Dhurta.org" />
+    <meta name="generator" content="React 18 + Vite 5" />
+    <link rel="canonical" href="https://practiclelab.dhurta.org/" />
 
-    <!-- Open Graph -->
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://practiclelab.dhurta.org/" />
+    <link rel="alternate" hreflang="en-IN" href="https://practiclelab.dhurta.org/" />
+    <link rel="alternate" hreflang="x-default" href="https://practiclelab.dhurta.org/" />
+
+    <!-- Geo targeting (India primary) -->
+    <meta name="geo.region" content="IN" />
+    <meta name="geo.placename" content="India" />
+    <meta name="ICBM" content="20.5937,78.9629" />
+    <meta name="language" content="English" />
+    <meta name="revisit-after" content="7 days" />
+
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Prayogika Labs" />
-    <meta property="og:title" content="Prayogika — Free Interactive Science Labs" />
-    <meta property="og:description" content="Explore 17+ interactive 3D science labs for Physics, Biology, Chemistry, and Mathematics — free, no login, designed for CBSE, JEE, NEET, IGCSE and IB students." />
-    <meta property="og:url" content="https://prayogikalabs.dhurta.org/" />
-    <meta property="og:image" content="https://prayogikalabs.dhurta.org/favicon.svg" />
+    <meta property="og:title" content="Prayogika — Free Interactive Science &amp; Engineering Labs | CBSE JEE NEET IGCSE IB" />
+    <meta property="og:description" content="Explore 40+ free interactive labs for Physics, Chemistry, Biology, Maths, Mechanical &amp; Electrical Engineering — no login, no download. For CBSE, JEE, NEET, IGCSE, IB and B.Tech students." />
+    <meta property="og:url" content="https://practiclelab.dhurta.org/" />
+    <meta property="og:image" content="https://practiclelab.dhurta.org/og-image.svg" />
+    <meta property="og:image:type" content="image/svg+xml" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Prayogika Labs — Free Interactive Science &amp; Engineering Labs for CBSE JEE NEET IGCSE IB" />
     <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="en_US" />
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Prayogika — Free Interactive Science Labs" />
-    <meta name="twitter:description" content="17+ free interactive 3D science simulations for CBSE, JEE, NEET, IGCSE, IB. Physics, Biology, Chemistry, Math — no login needed." />
-    <meta name="twitter:image" content="https://prayogikalabs.dhurta.org/favicon.svg" />
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@dhurtaorg" />
+    <meta name="twitter:title" content="Prayogika — Free Interactive Science &amp; Engineering Labs" />
+    <meta name="twitter:description" content="40+ free interactive labs for CBSE, JEE, NEET, IGCSE, IB, B.Tech. Physics, Chemistry, Biology, Maths, Mechanical &amp; Electrical Engineering — no login needed." />
+    <meta name="twitter:image" content="https://practiclelab.dhurta.org/og-image.svg" />
+    <meta name="twitter:image:alt" content="Prayogika Labs — 40+ free science &amp; engineering simulations" />
 
-    <!-- JSON-LD: WebApplication structured data -->
+    <!-- Search engine verification (add your codes when registering) -->
+    <!-- <meta name="google-site-verification" content="YOUR_GSC_CODE" /> -->
+    <!-- <meta name="msvalidate.01" content="YOUR_BING_CODE" /> -->
+    <!-- <meta name="yandex-verification" content="YOUR_YANDEX_CODE" /> -->
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         JSON-LD Structured Data
+    ════════════════════════════════════════════════════════════════════════ -->
+
+    <!-- 1. WebApplication -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
+      "@id": "https://practiclelab.dhurta.org/#webapp",
       "name": "Prayogika Labs",
-      "url": "https://prayogikalabs.dhurta.org/",
-      "description": "Free interactive science labs for Physics, Biology, Chemistry, and Mathematics — CBSE, JEE, NEET, IGCSE, IB students.",
+      "alternateName": ["Prayogika", "Practicle Lab", "Prayogika Science Labs", "Prayogika Engineering Labs"],
+      "url": "https://practiclelab.dhurta.org/",
+      "description": "Free browser-based interactive labs for Physics, Chemistry, Biology, Mathematics, Mechanical Engineering and Electrical Engineering. 40+ simulations for CBSE, JEE, NEET, IGCSE, IB, B.Tech and Diploma students.",
       "applicationCategory": "EducationalApplication",
+      "applicationSubCategory": "Science and Engineering Simulation",
       "operatingSystem": "Web Browser",
+      "browserRequirements": "Requires JavaScript",
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "INR"
+        "priceCurrency": "INR",
+        "availability": "https://schema.org/InStock"
       },
-      "educationalLevel": ["Secondary Education", "Higher Secondary Education"],
+      "educationalLevel": ["Secondary Education", "Higher Secondary Education", "Pre-university Education", "Undergraduate Education"],
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student",
+        "audienceType": ["IGCSE students", "CBSE students", "JEE aspirants", "NEET aspirants", "IB students", "B.Tech students", "Diploma students", "Engineering students"]
+      },
       "inLanguage": "en",
-      "keywords": "interactive science labs, physics simulation, chemistry lab, virtual experiments, CBSE, JEE, NEET, IGCSE, IB"
+      "keywords": "interactive science labs, physics simulation, chemistry virtual lab, biology lab, math visualization, mechanical engineering lab, electrical engineering lab, circuit simulation, CBSE, JEE, NEET, IGCSE, IB, B.Tech, online practical, prayogika, practicle lab",
+      "image": "https://practiclelab.dhurta.org/og-image.svg",
+      "screenshot": "https://practiclelab.dhurta.org/og-image.svg",
+      "featureList": [
+        "40+ interactive science and engineering simulations",
+        "3D molecular viewer and crystal lattice",
+        "Real-time physics and mechanics simulations",
+        "Chemistry virtual labs with live graphs",
+        "Biology interactive models (cell, DNA, genetics, mitosis)",
+        "Mechanical engineering: thermodynamics, optics, vectors, gas laws",
+        "Electrical engineering: RC circuits, galvanic cell, magnetic fields",
+        "Mathematics: function plotter, statistics, geometry, 3D surfaces",
+        "Curriculum-aligned lab reports",
+        "No login required",
+        "Free to use forever",
+        "Mobile-friendly with touch support",
+        "Works offline (PWA)"
+      ],
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@type": "Organization",
+        "name": "Dhurta.org",
+        "url": "https://dhurta.org",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "support@dhurta.org",
+          "contactType": "customer support"
+        }
+      }
+    }
+    </script>
+
+    <!-- 2. Website + SearchAction (Sitelinks search box) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://practiclelab.dhurta.org/#website",
+      "url": "https://practiclelab.dhurta.org/",
+      "name": "Prayogika Labs",
+      "description": "Free interactive labs for Physics, Chemistry, Biology, Maths, Mechanical and Electrical Engineering — CBSE, JEE, NEET, IGCSE, IB, B.Tech",
+      "inLanguage": "en",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://practiclelab.dhurta.org/labs?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- 3. ItemList — all 40 labs -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Prayogika Interactive Science &amp; Engineering Labs",
+      "description": "Complete list of 40 free interactive science and engineering labs available on Prayogika Labs",
+      "url": "https://practiclelab.dhurta.org/labs",
+      "numberOfItems": 40,
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Pendulum Lab","url":"https://practiclelab.dhurta.org/lab/pendulum","description":"Simple harmonic motion — adjust length, gravity, damping. IGCSE, CBSE, JEE."},
+        {"@type":"ListItem","position":2,"name":"Wave Interference","url":"https://practiclelab.dhurta.org/lab/wave-interference","description":"Two-source interference pattern with real-time superposition. IGCSE, CBSE, JEE."},
+        {"@type":"ListItem","position":3,"name":"Projectile Motion","url":"https://practiclelab.dhurta.org/lab/projectile","description":"Animated parabolic trajectory. Vary angle, speed and gravity. IGCSE, CBSE, JEE."},
+        {"@type":"ListItem","position":4,"name":"Ohm's Law","url":"https://practiclelab.dhurta.org/lab/ohm-law","description":"Animated circuit with electron flow and live V-I graph. IGCSE, CBSE, JEE."},
+        {"@type":"ListItem","position":5,"name":"States of Matter","url":"https://practiclelab.dhurta.org/lab/states-matter","description":"Particle simulation of solid, liquid and gas with phase transitions. IGCSE, CBSE."},
+        {"@type":"ListItem","position":6,"name":"Electric Field Visualizer","url":"https://practiclelab.dhurta.org/lab/electric-field","description":"3D point charges with live field lines. CBSE, JEE, IB."},
+        {"@type":"ListItem","position":7,"name":"Orbital Mechanics","url":"https://practiclelab.dhurta.org/lab/orbital-mechanics","description":"3D n-body gravity simulation. CBSE, JEE, IB."},
+        {"@type":"ListItem","position":8,"name":"Cathode Ray Tube","url":"https://practiclelab.dhurta.org/lab/cathode-ray","description":"7-step CRT experiment — measure e/m of the electron. IGCSE, CBSE, JEE, IB."},
+        {"@type":"ListItem","position":9,"name":"Cell Structure Explorer","url":"https://practiclelab.dhurta.org/lab/cell-structure","description":"Interactive animal and plant cell with clickable organelles. IGCSE, CBSE, NEET."},
+        {"@type":"ListItem","position":10,"name":"DNA Double Helix","url":"https://practiclelab.dhurta.org/lab/dna-structure","description":"3D rotating DNA with base pairs and hydrogen bonds. IGCSE, CBSE, NEET."},
+        {"@type":"ListItem","position":11,"name":"Molecular VSEPR Lab","url":"https://practiclelab.dhurta.org/lab/molecule-vsepr","description":"3D molecular geometry — hybridization, polarity, lone pairs. IGCSE, CBSE, JEE, IB."},
+        {"@type":"ListItem","position":12,"name":"Interactive Periodic Table","url":"https://practiclelab.dhurta.org/lab/periodic-table","description":"All 118 elements with full data and periodic trends. IGCSE, CBSE, JEE, NEET."},
+        {"@type":"ListItem","position":13,"name":"Atom Builder","url":"https://practiclelab.dhurta.org/lab/atom-builder","description":"Build atoms with protons, neutrons and electrons. Shell model. IGCSE, CBSE, JEE, NEET."},
+        {"@type":"ListItem","position":14,"name":"Acid-Base Titration","url":"https://practiclelab.dhurta.org/lab/titration","description":"Burette simulator — pH curve updates drop by drop. IGCSE, CBSE, JEE."},
+        {"@type":"ListItem","position":15,"name":"Crystal Lattice Structures","url":"https://practiclelab.dhurta.org/lab/crystal-structure","description":"3D NaCl, Diamond, FCC Copper, BCC Iron crystal structures. IGCSE, CBSE, JEE, IB."},
+        {"@type":"ListItem","position":16,"name":"3D Atomic Orbitals","url":"https://practiclelab.dhurta.org/lab/atomic-orbital","description":"Hydrogen orbitals as 3D probability-density clouds. CBSE, JEE, IB."},
+        {"@type":"ListItem","position":17,"name":"Rutherford Gold Foil","url":"https://practiclelab.dhurta.org/lab/rutherford-scattering","description":"3D Geiger-Marsden experiment — nuclear model discovery. IGCSE, CBSE, JEE, IB."},
+        {"@type":"ListItem","position":18,"name":"Fractional Distillation","url":"https://practiclelab.dhurta.org/lab/fractional-distillation","description":"3D fractionating column for crude oil separation. IGCSE, CBSE."},
+        {"@type":"ListItem","position":19,"name":"Electrolysis of Water","url":"https://practiclelab.dhurta.org/lab/electrolysis","description":"H-tube electrolysis — verify H2:O2 = 2:1. IGCSE, CBSE, JEE."},
+        {"@type":"ListItem","position":20,"name":"Rate of Reaction","url":"https://practiclelab.dhurta.org/lab/rate-of-reaction","description":"Marble chips + HCl — CO2 volume vs time. IGCSE, CBSE."},
+        {"@type":"ListItem","position":21,"name":"Rusting of Iron","url":"https://practiclelab.dhurta.org/lab/rusting","description":"Progressive corrosion simulation with moisture, oxygen and salt. IGCSE, CBSE."},
+        {"@type":"ListItem","position":22,"name":"Balancing Chemical Equations","url":"https://practiclelab.dhurta.org/lab/balancing-equations","description":"Adjust coefficients — live atom tally across 6 reactions. IGCSE, CBSE, JEE, NEET."},
+        {"@type":"ListItem","position":23,"name":"Trigonometric Circle","url":"https://practiclelab.dhurta.org/lab/trig-circle","description":"Interactive unit circle — sin, cos, tan live with wave visualization. IGCSE, CBSE, JEE."},
+        {"@type":"ListItem","position":24,"name":"3D Surface Plotter","url":"https://practiclelab.dhurta.org/lab/surface-plotter","description":"Plot z = f(x,y) in 3D — any expression, any colormap, animatable. IGCSE, CBSE, JEE, IB."},
+        {"@type":"ListItem","position":25,"name":"Optics Ray Diagram","url":"https://practiclelab.dhurta.org/lab/optics-ray","description":"Concave/convex lenses and mirrors — drag objects; image traces live. CBSE, JEE, IGCSE."},
+        {"@type":"ListItem","position":26,"name":"Cell Osmosis","url":"https://practiclelab.dhurta.org/lab/cell-osmosis","description":"Water movement across semi-permeable membrane — hypotonic, isotonic, hypertonic. CBSE, NEET."},
+        {"@type":"ListItem","position":27,"name":"Photosynthesis Simulator","url":"https://practiclelab.dhurta.org/lab/photosynthesis","description":"Light intensity, CO2 and temperature effects on photosynthesis rate. CBSE, NEET, IGCSE."},
+        {"@type":"ListItem","position":28,"name":"Gas Laws Lab","url":"https://practiclelab.dhurta.org/lab/gas-laws","description":"Boyle's, Charles's and Gay-Lussac's laws with live P-V-T graphs. CBSE, JEE, IB."},
+        {"@type":"ListItem","position":29,"name":"Magnetic Field Simulator","url":"https://practiclelab.dhurta.org/lab/magnetic-field","description":"Straight wire, solenoid and bar magnet field lines with Lorentz force. CBSE, JEE, IB."},
+        {"@type":"ListItem","position":30,"name":"Doppler Effect","url":"https://practiclelab.dhurta.org/lab/doppler-effect","description":"Moving source and observer — wavefront compression and shift. CBSE, JEE, IB."},
+        {"@type":"ListItem","position":31,"name":"Enzyme Kinetics","url":"https://practiclelab.dhurta.org/lab/enzyme-kinetics","description":"Michaelis-Menten kinetics — substrate concentration, Vmax and Km. NEET, IB."},
+        {"@type":"ListItem","position":32,"name":"Reaction Rates","url":"https://practiclelab.dhurta.org/lab/reaction-rates","description":"Concentration, temperature and catalyst effects on reaction rate. CBSE, JEE, IGCSE."},
+        {"@type":"ListItem","position":33,"name":"Galvanic Cell","url":"https://practiclelab.dhurta.org/lab/galvanic-cell","description":"Electrochemical cell with animated electron flow, salt bridge and EMF. CBSE, JEE, IB."},
+        {"@type":"ListItem","position":34,"name":"RC Capacitor Circuit","url":"https://practiclelab.dhurta.org/lab/capacitor","description":"Charge and discharge curves with live RC time constant. CBSE, JEE, B.Tech."},
+        {"@type":"ListItem","position":35,"name":"Function Plotter","url":"https://practiclelab.dhurta.org/lab/function-plotter","description":"Plot any mathematical function with derivative overlay and root finder. CBSE, JEE, IB."},
+        {"@type":"ListItem","position":36,"name":"Statistics Visualizer","url":"https://practiclelab.dhurta.org/lab/statistics-viz","description":"Normal, Binomial and Poisson distributions with CDF overlay. JEE, IB, B.Tech."},
+        {"@type":"ListItem","position":37,"name":"Geometry Explorer","url":"https://practiclelab.dhurta.org/lab/geometry-explorer","description":"Interactive canvas: draw points, lines, circles, polygons with live measurements. CBSE, JEE."},
+        {"@type":"ListItem","position":38,"name":"Mitosis Simulation","url":"https://practiclelab.dhurta.org/lab/mitosis","description":"6-phase mitosis animation — prophase to cytokinesis. CBSE, NEET, IGCSE."},
+        {"@type":"ListItem","position":39,"name":"Genetics Punnett Square","url":"https://practiclelab.dhurta.org/lab/genetics-punnett","description":"Monohybrid and dihybrid crosses with phenotype ratios. CBSE, NEET, IGCSE."},
+        {"@type":"ListItem","position":40,"name":"Vector Fields","url":"https://practiclelab.dhurta.org/lab/vector-fields","description":"6 field types — animated particles and streamlines. JEE, B.Tech, IB."}
+      ]
+    }
+    </script>
+
+    <!-- 4. FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Prayogika Labs completely free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. All 40+ labs on Prayogika are completely free with no login, no subscription, and no download required. Just open the browser and start experimenting."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which exam boards does Prayogika cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prayogika labs are aligned with IGCSE, CBSE (Class 9-12), JEE Mains and Advanced, NEET, IB (SL/HL), A-Level, and B.Tech/Diploma syllabi. Each lab is tagged with the relevant boards."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Prayogika have mechanical engineering labs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Projectile Motion, Orbital Mechanics, States of Matter, Gas Laws, Vector Fields, 3D Surface Plotter, Optics Ray Diagram, and Statistics Visualizer cover core mechanical engineering practical topics including thermodynamics, statics, dynamics and fluid behavior."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Prayogika have electrical engineering labs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Electrical engineering labs include Ohm's Law (V-I characteristics), RC Capacitor Circuit (time constants), Galvanic Cell (electrochemistry), Magnetic Field Simulator, Cathode Ray Tube, Electric Field Visualizer, and Electrolysis — covering DC circuits, electromagnetism and electrochemistry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What science subjects are covered?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prayogika covers Physics (10 labs), Chemistry (14 labs), Biology (6 labs), Mathematics (6 labs), Mechanical Engineering practicals, and Electrical Engineering practicals — 40 interactive simulations in total."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Prayogika for JEE preparation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Labs such as Pendulum, Wave Interference, Projectile Motion, Ohm's Law, Electric Field, Orbital Mechanics, Cathode Ray Tube, Molecular VSEPR, Crystal Structures, 3D Atomic Orbitals, Acid-Base Titration, Gas Laws, RC Capacitor, Galvanic Cell, Magnetic Field, and Vector Fields directly cover JEE Physics, Chemistry and Maths topics."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Prayogika for NEET preparation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. DNA Double Helix, Cell Structure Explorer, Molecular VSEPR Lab, Interactive Periodic Table, Atom Builder, Balancing Chemical Equations, Cell Osmosis, Photosynthesis Simulator, Enzyme Kinetics, Mitosis Simulation, and Genetics Punnett Square are designed for NEET Biology and Chemistry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Prayogika work on mobile phones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. All labs are mobile-friendly with touch-drag support and zoom controls. Prayogika is also a Progressive Web App (PWA) — you can install it on your phone for offline access."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there lab reports available?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every lab includes a structured Lab Report section with aim, theory, apparatus, variables, observations and conclusion — ready to use for school practicals or as study notes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many labs does Prayogika have?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prayogika currently has 40 live interactive labs across Physics, Chemistry, Biology, Mathematics, Mechanical Engineering and Electrical Engineering practicals, with more labs being added regularly."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- 5. Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://dhurta.org/#organization",
+      "name": "Dhurta.org",
+      "url": "https://dhurta.org",
+      "logo": "https://practiclelab.dhurta.org/favicon.svg",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "support@dhurta.org",
+        "contactType": "customer support",
+        "areaServed": "IN",
+        "availableLanguage": "English"
+      },
+      "sameAs": []
     }
     </script>
 

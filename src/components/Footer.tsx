@@ -40,7 +40,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-slate-800 pt-6 flex flex-wrap gap-4 justify-between items-center text-xs text-slate-600">
-          <span>© 2026 Prayogika · <a href="https://dhurta.org" target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-white transition-colors">Dhurta.Org</a></span>
+          <span>© 2026 Prayogika · <a href="https://dhurta.org" target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-white transition-colors">Dhurta.Org</a> · <a href="https://senses.dhurta.org" target="_blank" rel="noopener" className="text-slate-500 hover:text-white transition-colors" title="Free photos, videos, music and 3D models">Senses</a></span>
           <span className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-green-400 inline-block animate-pulse"></span>
             Free forever · No login required

@@ -52,7 +52,7 @@
   <rect x="108" y="335" width="500" height="3" fill="url(#accent)" rx="1.5"/>
 
   <!-- Description -->
-  <text x="108" y="383" font-family="system-ui, -apple-system, sans-serif" font-size="21" fill="#64748b">40 labs · Physics · Chemistry · Biology · Maths</text>
+  <text x="108" y="383" font-family="system-ui, -apple-system, sans-serif" font-size="21" fill="#64748b">42 labs · Physics · Chemistry · Biology · Maths</text>
   <text x="108" y="414" font-family="system-ui, -apple-system, sans-serif" font-size="21" fill="#64748b">Mech Eng · Electrical Eng · B.Tech · Diploma</text>
   <text x="108" y="445" font-family="system-ui, -apple-system, sans-serif" font-size="21" fill="#64748b">CBSE · JEE · NEET · IGCSE · IB · No login</text>
 

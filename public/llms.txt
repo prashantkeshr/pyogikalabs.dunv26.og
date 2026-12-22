@@ -13,7 +13,7 @@ The platform is designed for secondary students (Class 9-12), higher-secondary s
 
 **Search keywords this platform serves**: interactive science labs, virtual labs online, physics simulation, chemistry virtual lab, biology interactive lab, mechanical engineering lab online, electrical engineering virtual lab, circuit simulation, thermodynamics lab, optics simulation, free practical lab, CBSE virtual labs, JEE preparation, NEET biology lab, IGCSE science simulation, B.Tech lab experiments, diploma practical, online experiment, virtual lab India.
 
-## Available Labs (40 live as of November 2026)
+## Available Labs (42 live as of December 2026)
 
 ### Physics
 - **Pendulum Lab** (`/lab/pendulum`) — Simple harmonic motion. Adjust length, gravity (Earth/Moon/Mars), damping. Live period display. IGCSE, CBSE, JEE.
@@ -28,6 +28,8 @@ The platform is designed for secondary students (Class 9-12), higher-secondary s
 - **Magnetic Field Lines** (`/lab/magnetic-field`) — Bar magnet, two magnets, solenoid, wire modes. Dipole field integration with animated field lines. CBSE, JEE, IB.
 - **Doppler Effect** (`/lab/doppler-effect`) — Moving source with expanding wave circles. Animated Mach cone at supersonic speeds. fobs = f₀v/(v±vₛ). IGCSE, CBSE, JEE.
 - **RC Circuit (Capacitor)** (`/lab/capacitor`) — RC charge/discharge simulation. Live V(t) graph, τ=RC marker, animated electron flow. CBSE, JEE, IB.
+- **Thermodynamic Processes** (`/lab/thermodynamics`) — Isothermal, isobaric, isochoric and adiabatic processes with a live P-V diagram, heat, work and internal energy. CBSE, JEE, B.Tech.
+- **Beam Statics** (`/lab/beam-statics`) — Loaded beams and cantilevers: support reactions with shear force and bending moment diagrams. CBSE, JEE, B.Tech.
 
 ### Biology
 - **Cell Structure Explorer** (`/lab/cell-structure`) — Click animal/plant cell organelles for descriptions and functions. IGCSE, CBSE, NEET.
@@ -67,7 +69,7 @@ The platform is designed for secondary students (Class 9-12), higher-secondary s
 
 - **No login, no paywall** — Every lab is free forever
 - **Interactive simulations** — Canvas 2D and Three.js 3D rendering
-- **Lab Reports** — Every lab includes a downloadable experiment write-up (aim, theory, procedure, observations, conclusion)
+- **Lab Reports** — Many labs include a copyable experiment write-up (aim, theory, observations, conclusion)
 - **Zoom controls** — Every canvas has +/−/reset zoom overlay buttons
 - **Curriculum-aligned** — Tagged by IGCSE, CBSE, JEE, NEET, IB syllabus
 - **Mobile-first** — Works on phones and tablets; touch-drag supported

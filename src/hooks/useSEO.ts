@@ -366,6 +366,22 @@ export const LAB_META: Record<string, LabMeta> = {
     boards: ['IGCSE', 'CBSE', 'NEET'],
     educationalLevel: 'Secondary Education',
   },
+  'thermodynamics': {
+    name: 'Thermodynamic Processes',
+    subject: 'Physics',
+    description: 'Isothermal, isobaric, isochoric and adiabatic processes with a live P-V diagram, heat, work and internal energy.',
+    teaches: ['First law of thermodynamics', 'Work as area under the P-V curve', 'Isothermal, isobaric, isochoric and adiabatic processes', 'Heat capacity and the ratio of specific heats'],
+    boards: ['CBSE', 'JEE', 'B.Tech'],
+    educationalLevel: 'Higher Secondary Education',
+  },
+  'beam-statics': {
+    name: 'Beam Statics',
+    subject: 'Physics',
+    description: 'Loaded beams and cantilevers: support reactions with shear force and bending moment diagrams.',
+    teaches: ['Equilibrium of forces and moments', 'Support reactions', 'Shear force diagrams', 'Bending moment diagrams'],
+    boards: ['CBSE', 'JEE', 'B.Tech'],
+    educationalLevel: 'Higher Secondary Education',
+  },
   'vector-fields': {
     name: 'Vector Fields',
     subject: 'Mathematics',

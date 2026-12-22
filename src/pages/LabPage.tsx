@@ -47,6 +47,8 @@ const SIMS: Record<string, React.LazyExoticComponent<() => React.ReactElement>> 
   'geometry-explorer':      lazy(() => import('@/components/sims/GeometrySim')),
   'mitosis':                lazy(() => import('@/components/sims/MitosisSim')),
   'genetics-punnett':       lazy(() => import('@/components/sims/GeneticsPunnettSim')),
+  'thermodynamics':       lazy(() => import('@/components/sims/ThermodynamicsSim')),
+  'beam-statics':         lazy(() => import('@/components/sims/BeamStaticsSim')),
   'vector-fields':          lazy(() => import('@/components/sims/VectorFieldsSim')),
 };
 

@@ -282,4 +282,16 @@
     <lastmod>2026-11-29</lastmod>
   </url>
 
+  <url>
+    <loc>https://practiclelab.dhurta.org/lab/thermodynamics</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://practiclelab.dhurta.org/lab/beam-statics</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <lastmod>2026-12-23</lastmod>
+  </url>
 </urlset>

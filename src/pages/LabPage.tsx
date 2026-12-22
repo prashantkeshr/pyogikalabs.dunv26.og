@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { LABS } from '@/data/labs';
 import { useSEO } from '@/hooks/useSEO';
+import LabAbout from '@/components/LabAbout';
 
 const SIMS: Record<string, React.LazyExoticComponent<() => React.ReactElement>> = {
   'pendulum':          lazy(() => import('@/components/sims/PendulumSim')),
@@ -64,7 +65,7 @@ export default function LabPage() {
   const lab = LABS.find(l => l.id === id);
 
   useSEO(lab ? {
-    title: lab.title,
+    title: `${lab.title} – Free Online Virtual Lab`,
     description: `${lab.description} Interactive ${lab.subject} lab for ${lab.syllabus.join(', ')} students.`,
     canonical: `/lab/${lab.id}`,
     keywords: [...lab.tags, lab.subject, ...lab.syllabus, 'virtual lab', 'interactive simulation'].join(', '),
@@ -141,6 +142,8 @@ export default function LabPage() {
           <span key={t} className="text-xs px-2.5 py-1 rounded-full bg-slate-800/80 text-slate-400 border border-slate-700/50">{t}</span>
         ))}
       </div>
+
+      <LabAbout key={lab.id} lab={lab} />
     </main>
   );
 }

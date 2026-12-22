@@ -224,7 +224,7 @@ export default function CellStructureSim() {
 
       <LabReport
         labTitle={`${cellType === 'animal' ? 'Animal' : 'Plant'} Cell Structure`}
-        aim={`To identify and describe the organelles of a ${cellType} cell, understand their functions, and compare animal and plant cells.`}
+        aim="To identify and describe the organelles of animal and plant cells, understand their functions, and compare the two cell types."
         theory={`Cells are the basic unit of life. Eukaryotic cells (animal and plant) have a membrane-bound nucleus and specialised organelles.\n\nAll eukaryotic cells have:\n• Nucleus (DNA), Mitochondria (ATP), ER (protein/lipid synthesis), Golgi (packaging), Ribosomes\n\nAnimal cells additionally have:\n• Lysosomes (digestion), Centrioles (cell division)\n\nPlant cells additionally have:\n• Cell wall (cellulose — structural support)\n• Chloroplasts (photosynthesis)\n• Central vacuole (turgor pressure)`}
         apparatus={['Microscope', 'Prepared cell slides (animal and plant)', 'Staining kit (iodine, methylene blue)', 'Coverslips', 'Drawing paper']}
         variables={[

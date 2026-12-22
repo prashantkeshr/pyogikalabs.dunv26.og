@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 5300",
-    "build": "tsc -b && vite build && node scripts/prerender.mjs",
+    "build": "node scripts/lab-content.mjs && tsc -b && vite build && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

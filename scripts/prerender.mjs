@@ -12,6 +12,8 @@ await build({
 const { LABS, LAB_META } = await import(`../${tmp}`);
 await rm(tmp);
 
+const content = JSON.parse(await readFile('src/data/labContent.json', 'utf8'));
+const notes = JSON.parse(await readFile('src/data/labNotes.json', 'utf8'));
 const shell = await readFile('dist/index.html', 'utf8');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -44,13 +46,27 @@ const crumbs = items => ({
 const live = LABS.filter(l => l.available);
 await mkdir('dist/lab', { recursive: true });
 
+const link = l => `<li><a href="/lab/${l.id}">${esc(l.title)}</a> ${esc(l.description)}</li>`;
+const list = items => `<ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
+
+function labBody(lab, meta) {
+  const c = content[lab.id];
+  const related = live.filter(l => l.subject === lab.subject && l.id !== lab.id);
+  return `<main><h1>${esc(lab.title)}</h1><p>${esc(meta.description)}</p>${list(meta.teaches)}<p>${esc(lab.syllabus.join(', '))}</p>`
+    + `<h2>About the ${esc(lab.title)} experiment</h2><p>${esc(c.aim)}</p><h2>Theory and formulas</h2><p style="white-space:pre-line">${esc(c.theory)}</p>`
+    + (notes[lab.id] ? `<p>${esc(notes[lab.id])}</p>` : '')
+    + (c.apparatus ? `<h2>Apparatus</h2>${list(c.apparatus)}` : '')
+    + (c.variables ? `<h2>Variables</h2>${list(c.variables.map(v => `${v.name}: ${v.desc}`))}` : '')
+    + `<h2>Related ${lab.subject} labs</h2><ul>${related.map(link).join('')}</ul><a href="/labs">All labs</a></main>`;
+}
+
 for (const lab of live) {
   const meta = LAB_META[lab.id];
   if (!meta) throw new Error(`prerender: no LAB_META for ${lab.id}`);
   const path = `/lab/${lab.id}`;
   await writeFile(`dist${path}.html`, page({
     path,
-    title: `${lab.title} | Prayogika`,
+    title: `${lab.title} – Free Online Virtual Lab | Prayogika`,
     description: meta.description,
     schemas: [
       ['lab-breadcrumb', crumbs([['Home', '/'], ['Labs', '/labs'], [lab.title, path]])],
@@ -60,7 +76,7 @@ for (const lab of live) {
         teaches: meta.teaches, about: meta.subject, isAccessibleForFree: true, inLanguage: 'en',
       }],
     ],
-    body: `<main><h1>${esc(lab.title)}</h1><p>${esc(meta.description)}</p><ul>${meta.teaches.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p>${esc(lab.syllabus.join(', '))}</p><a href="/labs">All labs</a></main>`,
+    body: labBody(lab, meta),
   }));
 }
 
@@ -72,5 +88,18 @@ await writeFile('dist/labs.html', page({
   schemas: [['labs-breadcrumb', crumbs([['Home', '/'], ['Labs', '/labs']])]],
   body: `<main><h1>All Science Labs</h1><p>${description}</p><ul>${live.map(l => `<li><a href="/lab/${l.id}">${esc(l.title)}</a> ${esc(l.description)}</li>`).join('')}</ul></main>`,
 }));
+
+// home page: keep its own head tags, add crawlable text and links to every lab
+const subjects = ['physics', 'chemistry', 'biology', 'math'];
+const home = `<main><h1>Prayogika: free interactive science and engineering labs</h1><p>${description}</p>`
+  + subjects.map(s => `<h2>${s[0].toUpperCase() + s.slice(1)} labs</h2><ul>${live.filter(l => l.subject === s).map(link).join('')}</ul>`).join('')
+  + '</main>';
+await writeFile('dist/index.html', shell.replace('<div id="root"></div>', () => `<div id="root">${home}</div>`));
+
+// sitemap is generated so it can never miss a lab
+const today = new Date().toISOString().slice(0, 10);
+const entry = (path, priority) => `  <url><loc>${BASE}${path}</loc><lastmod>${today}</lastmod><priority>${priority}</priority></url>`;
+await writeFile('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+  + [entry('/', '1.0'), entry('/labs', '0.9'), ...live.map(l => entry(`/lab/${l.id}`, '0.8'))].join('\n') + '\n</urlset>\n');
 
 console.log(`prerendered /labs and ${live.length} lab pages`);

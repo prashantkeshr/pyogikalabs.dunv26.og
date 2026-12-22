@@ -302,7 +302,7 @@ export default function TitrationSim() {
       <LabReport
         labTitle="Acid-Base Titration"
         aim="To determine the volume of NaOH solution required to neutralise a known volume of acid, and to plot the pH curve to identify the equivalence point."
-        theory={`Titration is a quantitative analytical technique. A base (titrant) is added to an acid (analyte) until neutralisation is complete — the equivalence point.\n\nStrong acid + strong base:\n  HCl + NaOH → NaCl + H₂O\n  pH at EP = 7.0\n\nWeak acid + strong base:\n  CH₃COOH + NaOH → CH₃COONa + H₂O\n  pH at EP > 7 (salt hydrolysis)\n  Buffer region: pH = pKa + log([A⁻]/[HA])  (Henderson-Hasselbalch)\n\nIndicators change colour around their pKi. Choose an indicator whose transition range overlaps the equivalence point.`}
+        theory={`Titration is a quantitative analytical technique. A base (titrant) is added to an acid (analyte) until neutralisation is complete — the equivalence point.\n\nStrong acid + strong base:\n  HCl + NaOH → NaCl + H₂O\n  pH at EP = 7.0\n\nWeak acid + strong base:\n  CH₃COOH + NaOH → CH₃COONa + H₂O\n  pH at EP > 7 (salt hydrolysis)\n  Buffer region: pH = pKa + log([A⁻]/[HA])  (Henderson-Hasselbalch)\n\nIndicators change colour around their own pKa. Choose an indicator whose transition range overlaps the equivalence point.`}
         apparatus={['Burette (50 mL)', 'Conical flask (250 mL)', 'Pipette (25 mL)', '0.1 M NaOH solution', '0.1 M HCl or CH₃COOH', 'Phenolphthalein indicator', 'Clamp stand', 'White tile']}
         variables={[
           { name: 'Independent variable', desc: 'Volume of NaOH added (mL)' },

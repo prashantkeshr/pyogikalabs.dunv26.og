@@ -175,8 +175,8 @@ export default function AtomicOrbitalSim(): React.ReactElement {
 
       <LabReport
         labTitle="Atomic Orbital Shapes"
-        aim={`To visualise the 3D probability density of the hydrogen ${info.label} atomic orbital and understand its shape, phase, and quantum numbers.`}
-        theory={`Atomic orbitals are mathematical functions ψ(r,θ,φ) describing the quantum state of an electron. The probability density |ψ|² at each point gives the chance of finding the electron there.\n\nQuantum numbers:\n  n (principal) = ${info.n} → energy level\n  ℓ (azimuthal) = ${info.l} → orbital shape (0=s, 1=p, 2=d)\n  mₗ (magnetic) = ${info.ml} → orientation\n\nPhase (sign of ψ): important in bonding — overlap of same-sign lobes = bonding MO; opposite signs = antibonding.\n\nNode count: ${info.n - info.l - 1} radial node(s), ${info.l} angular node(s).`}
+        aim="To visualise the 3D probability density of hydrogen atomic orbitals and understand their shapes, phase, and quantum numbers."
+        theory={`Atomic orbitals are mathematical functions ψ(r,θ,φ) describing the quantum state of an electron. The probability density |ψ|² at each point gives the chance of finding the electron there.\n\nQuantum numbers:\n  n (principal) → energy level\n  ℓ (azimuthal) → orbital shape (0=s, 1=p, 2=d)\n  mₗ (magnetic) → orientation\nSelected orbital: n = ${info.n}, ℓ = ${info.l}, mₗ = ${info.ml}\n\nPhase (sign of ψ): important in bonding — overlap of same-sign lobes = bonding MO; opposite signs = antibonding.\n\nNodes: an orbital has n − ℓ − 1 radial nodes and ℓ angular nodes.\nSelected orbital: ${info.n - info.l - 1} radial, ${info.l} angular.`}
         apparatus={['Hydrogen-like wave function model', 'Monte Carlo probability sampling', '3D point-cloud renderer']}
         variables={[{ name: 'Varied', desc: 'Orbital type (quantum numbers n, ℓ, mₗ)' }, { name: 'Observed', desc: 'Shape, lobes, nodes, phase distribution' }]}
         observations={[

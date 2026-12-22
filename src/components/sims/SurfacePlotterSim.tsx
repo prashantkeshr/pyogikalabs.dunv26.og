@@ -190,7 +190,7 @@ export default function SurfacePlotterSim(): React.ReactElement {
 
       <LabReport
         labTitle="3D Function Surface Plotter"
-        aim={`To plot and explore the surface z = ${expr} in 3D and identify its shape, critical points, and symmetry properties.`}
+        aim="To plot and explore surfaces z = f(x, y) in 3D and identify their shape, critical points, and symmetry properties."
         theory={`A 3D surface z = f(x, y) assigns a height value to each point in the xy-plane. Key features:\n\n• Critical points: where ∂f/∂x = 0 and ∂f/∂y = 0\n  - Local minima: bowl-shaped (second derivative test positive definite)\n  - Local maxima: dome-shaped\n  - Saddle points: f curves up in one direction, down in the other\n• Contours (level curves): f(x,y) = c, the shape of the colourmap bands\n• The colour gradient follows the chosen colormap from minimum (cool) to maximum (warm) z.`}
         apparatus={['Virtual function plotter', 'Parametric mesh renderer', '3D OrbitControls camera']}
         variables={[{ name: 'Expression', desc: expr }, { name: 'Domain', desc: `[-${rangeVal}, +${rangeVal}] × [-${rangeVal}, +${rangeVal}]` }]}

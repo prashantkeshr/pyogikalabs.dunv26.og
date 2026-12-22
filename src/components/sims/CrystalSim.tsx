@@ -252,7 +252,7 @@ export default function CrystalSim(): React.ReactElement {
 
       <LabReport
         labTitle="Crystal Lattice Structures"
-        aim={`To investigate the 3D arrangement of atoms in ${struct.name} and determine coordination number, bonding pattern and unit cell geometry.`}
+        aim="To investigate the 3D arrangement of atoms in NaCl, diamond, copper and iron crystals and determine coordination number, bonding pattern and unit cell geometry."
         theory={`Crystals are solids with long-range periodic atomic order. The repeating unit is the unit cell.\n\nNaCl (ionic): Na⁺ and Cl⁻ alternate in a face-centred cubic lattice. Each ion is surrounded by 6 of the opposite type (coordination number = 6). Held by electrostatic (ionic) bonds.\n\nDiamond (covalent): Each carbon forms 4 sp³ bonds in a tetrahedral geometry (CN = 4). Extremely hard due to directional covalent bonding.\n\nFCC Cu (metallic): Closest-packed metal — 12 nearest neighbours (CN = 12). Electrons delocalised in metallic bonding → good conductor.\n\nBCC Fe (metallic): Body-centred cubic — 8 nearest neighbours (CN = 8). Less densely packed than FCC.`}
         apparatus={['Virtual crystal model', 'Atomic radius data', '3D structure viewer']}
         variables={[{ name: 'Varied', desc: 'Crystal structure type' }, { name: 'Observed', desc: 'Coordination number, bond count, atom positions' }]}

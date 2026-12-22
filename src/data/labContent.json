@@ -1,0 +1,645 @@
+{
+ "pendulum": {
+  "aim": "To study how the period of a simple pendulum depends on its length and on gravity.",
+  "theory": "For small angles the period is T = 2π√(L/g). It does not depend on the mass of the bob.",
+  "apparatus": [
+   "String",
+   "Bob",
+   "Rigid support",
+   "Stopwatch"
+  ]
+ },
+ "wave-interference": {
+  "aim": "To observe interference between waves from two coherent sources.",
+  "theory": "Waves add by superposition. Crest meeting crest is constructive; crest meeting trough is destructive. The pattern depends on wavelength, source separation and phase difference.",
+  "apparatus": [
+   "Ripple tank",
+   "Two point sources",
+   "Signal generator"
+  ]
+ },
+ "molecule-vsepr": {
+  "aim": "To relate the shape of a molecule to its electron pairs.",
+  "theory": "VSEPR theory: electron pairs around a central atom repel and arrange as far apart as possible. Lone pairs repel more than bonding pairs.",
+  "apparatus": [
+   "Molecular model kit"
+  ]
+ },
+ "periodic-table": {
+  "aim": "To record the properties of an element and relate them to its position.",
+  "theory": "Elements are ordered by atomic number. Elements in a group have similar outer electron configurations and chemistry.",
+  "apparatus": [
+   "Periodic table"
+  ]
+ },
+ "projectile": {
+  "aim": "To investigate how the angle of projection affects the range, maximum height, and time of flight of a projectile, and to verify the equations of projectile motion.",
+  "theory": "A projectile is an object moving under gravity with no air resistance. The motion is split into independent horizontal and vertical components.\n\nHorizontal: x = u·cos(θ)·t  (constant velocity)\nVertical:   y = u·sin(θ)·t − ½gt²  (uniform acceleration)\n\nKey equations:\n  Range R = u²·sin(2θ)/g\n  Max height H = u²·sin²(θ)/(2g)\n  Time of flight T = 2u·sin(θ)/g\n\nRange is maximum at θ = 45°. Complementary angles (e.g. 30° and 60°) give equal ranges.",
+  "apparatus": [
+   "Launcher / cannon model",
+   "Protractor (angle measurement)",
+   "Stopwatch",
+   "Metre rule / measuring tape",
+   "Graph paper"
+  ],
+  "variables": [
+   {
+    "name": "Independent variable",
+    "desc": "Angle of projection (θ) — varied from 5° to 85°"
+   },
+   {
+    "name": "Dependent variable",
+    "desc": "Range, max height, and time of flight"
+   },
+   {
+    "name": "Controlled variables",
+    "desc": "Initial speed (u), gravitational acceleration (g)"
+   }
+  ]
+ },
+ "ohm-law": {
+  "aim": "To verify Ohm's Law by measuring the current through a resistor at different voltages and demonstrating that current is directly proportional to voltage at constant resistance.",
+  "theory": "Ohm's Law states that the current (I) through a conductor between two points is directly proportional to the voltage (V) across the two points, provided the temperature remains constant.\n\n  V = I × R  (or  I = V/R  or  R = V/I)\n\nWhere:\n  V = Voltage (Volts, V)\n  I = Current (Amperes, A)\n  R = Resistance (Ohms, Ω)\n\nPower: P = V × I = I²R = V²/R\n\nA V-I graph is a straight line through the origin; the slope equals resistance.",
+  "apparatus": [
+   "Battery / power supply (variable voltage)",
+   "Resistor (100 Ω)",
+   "Ammeter",
+   "Voltmeter",
+   "Switch",
+   "Connecting wires"
+  ],
+  "variables": [
+   {
+    "name": "Independent variable",
+    "desc": "Voltage across the resistor (V) — varied from 1V to 24V"
+   },
+   {
+    "name": "Dependent variable",
+    "desc": "Current through the resistor (I)"
+   },
+   {
+    "name": "Controlled variables",
+    "desc": "Resistance (R), temperature"
+   }
+  ]
+ },
+ "states-matter": {
+  "aim": "To investigate how temperature and pressure affect the state of matter and to observe particle behaviour in solid, liquid, and gas phases.",
+  "theory": "Matter exists in three main states depending on temperature and pressure:\n\nSolid: Particles in fixed positions, vibrate in place, strong intermolecular forces, definite shape and volume.\n\nLiquid: Particles move but stay close, moderate intermolecular forces, definite volume but no fixed shape.\n\nGas: Particles move rapidly and randomly, negligible intermolecular forces (at low pressures), no definite shape or volume.\n\nPhase transitions:\n  Solid → Liquid: Melting (requires latent heat of fusion)\n  Liquid → Gas:   Vaporisation (requires latent heat of vaporisation)\n  Solid → Gas:    Sublimation\n\nKinetic theory: Temperature is proportional to average kinetic energy of particles.",
+  "apparatus": [
+   "Particle simulation model",
+   "Thermometer",
+   "Pressure gauge",
+   "Sealed container"
+  ],
+  "variables": [
+   {
+    "name": "Independent variable",
+    "desc": "Temperature (°C) and pressure (atm)"
+   },
+   {
+    "name": "Dependent variable",
+    "desc": "State/phase of matter"
+   },
+   {
+    "name": "Controlled variables",
+    "desc": "Number of particles, type of substance"
+   }
+  ]
+ },
+ "titration": {
+  "aim": "To determine the volume of NaOH solution required to neutralise a known volume of acid, and to plot the pH curve to identify the equivalence point.",
+  "theory": "Titration is a quantitative analytical technique. A base (titrant) is added to an acid (analyte) until neutralisation is complete — the equivalence point.\n\nStrong acid + strong base:\n  HCl + NaOH → NaCl + H₂O\n  pH at EP = 7.0\n\nWeak acid + strong base:\n  CH₃COOH + NaOH → CH₃COONa + H₂O\n  pH at EP > 7 (salt hydrolysis)\n  Buffer region: pH = pKa + log([A⁻]/[HA])  (Henderson-Hasselbalch)\n\nIndicators change colour around their own pKa. Choose an indicator whose transition range overlaps the equivalence point.",
+  "apparatus": [
+   "Burette (50 mL)",
+   "Conical flask (250 mL)",
+   "Pipette (25 mL)",
+   "0.1 M NaOH solution",
+   "0.1 M HCl or CH₃COOH",
+   "Phenolphthalein indicator",
+   "Clamp stand",
+   "White tile"
+  ],
+  "variables": [
+   {
+    "name": "Independent variable",
+    "desc": "Volume of NaOH added (mL)"
+   },
+   {
+    "name": "Dependent variable",
+    "desc": "pH of solution"
+   },
+   {
+    "name": "Controlled variables",
+    "desc": "Concentration of acid and base, temperature, volume of acid"
+   }
+  ]
+ },
+ "atom-builder": {
+  "aim": "To study atomic structure by building atoms and observing how the number of protons, neutrons, and electrons determines element identity, mass, electron configuration, and ionic behaviour.",
+  "theory": "An atom consists of:\n• Nucleus: protons (charge +1) and neutrons (charge 0)\n• Electron shells: electrons (charge −1) orbiting the nucleus\n\nAtomic number (Z): number of protons — identifies the element\nMass number (A): Z + N (number of neutrons)\nIsotopes: same Z, different N\n\nElectron shells hold: 1st=2, 2nd=8, 3rd=18 electrons\nValence electrons (outer shell) determine chemical behaviour.\n\nIonic bonding:\n• Metals lose valence electrons → cations (+)\n• Non-metals gain electrons to fill outer shell → anions (−)\n• Noble gases have full shells — chemically inert",
+  "apparatus": [
+   "Model atoms (balls for protons, neutrons, electrons)",
+   "Periodic table",
+   "Electron shell diagrams"
+  ],
+  "variables": [
+   {
+    "name": "Independent variable",
+    "desc": "Number of protons and neutrons"
+   },
+   {
+    "name": "Dependent variable",
+    "desc": "Element identity, mass number, electron configuration, ionic tendency"
+   },
+   {
+    "name": "Controlled variables",
+    "desc": "Atomic model (Bohr shell model)"
+   }
+  ]
+ },
+ "cell-structure": {
+  "aim": "To identify and describe the organelles of animal and plant cells, understand their functions, and compare the two cell types.",
+  "theory": "Cells are the basic unit of life. Eukaryotic cells (animal and plant) have a membrane-bound nucleus and specialised organelles.\n\nAll eukaryotic cells have:\n• Nucleus (DNA), Mitochondria (ATP), ER (protein/lipid synthesis), Golgi (packaging), Ribosomes\n\nAnimal cells additionally have:\n• Lysosomes (digestion), Centrioles (cell division)\n\nPlant cells additionally have:\n• Cell wall (cellulose — structural support)\n• Chloroplasts (photosynthesis)\n• Central vacuole (turgor pressure)",
+  "apparatus": [
+   "Microscope",
+   "Prepared cell slides (animal and plant)",
+   "Staining kit (iodine, methylene blue)",
+   "Coverslips",
+   "Drawing paper"
+  ],
+  "variables": [
+   {
+    "name": "Independent variable",
+    "desc": "Cell type (animal vs plant)"
+   },
+   {
+    "name": "Observed variable",
+    "desc": "Organelles present and their appearance"
+   }
+  ]
+ },
+ "trig-circle": {
+  "aim": "To explore the unit circle definition of trigonometric functions and understand the relationship between sine, cosine, and tangent across all four quadrants.",
+  "theory": "The unit circle is a circle of radius 1 centred at the origin.\n\nFor any angle θ:\n  sin(θ) = y-coordinate of the point on the unit circle\n  cos(θ) = x-coordinate of the point on the unit circle\n  tan(θ) = sin(θ) / cos(θ) = y/x\n\nPythagorean identity: sin²(θ) + cos²(θ) = 1 (always)\n\nSpecial angles:\n  sin(30°) = 0.5,  cos(30°) = √3/2\n  sin(45°) = √2/2, cos(45°) = √2/2\n  sin(60°) = √3/2, cos(60°) = 0.5\n  sin(90°) = 1,    cos(90°) = 0\n\nQuadrant signs (CAST rule):\n  Q1: sin+, cos+ | Q2: sin+, cos− | Q3: sin−, cos− | Q4: sin−, cos+",
+  "apparatus": [
+   "Protractor",
+   "Compass",
+   "Graph paper",
+   "Calculator"
+  ],
+  "variables": [
+   {
+    "name": "Independent variable",
+    "desc": "Angle θ (0° to 360°)"
+   },
+   {
+    "name": "Dependent variable",
+    "desc": "sin(θ), cos(θ), tan(θ)"
+   }
+  ]
+ },
+ "dna-structure": {
+  "aim": "To investigate the 3D structure of the DNA double helix including base pair arrangement, hydrogen bonding patterns, and helical geometry.",
+  "theory": "The DNA double helix (Watson & Crick, 1953) consists of two antiparallel strands wound in a right-handed spiral:\n\n• Two sugar-phosphate backbones on the outside; nitrogen bases pointing inward\n• Complementary base pairing: Adenine–Thymine (2 H-bonds), Guanine–Cytosine (3 H-bonds)\n• One complete helical turn every 10 base pairs; rise of 0.34 nm per base pair\n• Helix diameter ~2.0 nm; pitch ~3.4 nm\n• G–C pairs form 3 hydrogen bonds, making GC-rich regions more thermally stable (higher melting temperature Tm)",
+  "apparatus": [
+   "Virtual 3D DNA model",
+   "20-base-pair strand",
+   "Hydrogen bond visualiser"
+  ],
+  "variables": [
+   {
+    "name": "Fixed",
+    "desc": "Helix geometry, Watson–Crick base-pairing rules"
+   },
+   {
+    "name": "Observed",
+    "desc": "Sequence composition, H-bond count, GC content"
+   }
+  ]
+ },
+ "crystal-structure": {
+  "aim": "To investigate the 3D arrangement of atoms in NaCl, diamond, copper and iron crystals and determine coordination number, bonding pattern and unit cell geometry.",
+  "theory": "Crystals are solids with long-range periodic atomic order. The repeating unit is the unit cell.\n\nNaCl (ionic): Na⁺ and Cl⁻ alternate in a face-centred cubic lattice. Each ion is surrounded by 6 of the opposite type (coordination number = 6). Held by electrostatic (ionic) bonds.\n\nDiamond (covalent): Each carbon forms 4 sp³ bonds in a tetrahedral geometry (CN = 4). Extremely hard due to directional covalent bonding.\n\nFCC Cu (metallic): Closest-packed metal — 12 nearest neighbours (CN = 12). Electrons delocalised in metallic bonding → good conductor.\n\nBCC Fe (metallic): Body-centred cubic — 8 nearest neighbours (CN = 8). Less densely packed than FCC.",
+  "apparatus": [
+   "Virtual crystal model",
+   "Atomic radius data",
+   "3D structure viewer"
+  ],
+  "variables": [
+   {
+    "name": "Varied",
+    "desc": "Crystal structure type"
+   },
+   {
+    "name": "Observed",
+    "desc": "Coordination number, bond count, atom positions"
+   }
+  ]
+ },
+ "atomic-orbital": {
+  "aim": "To visualise the 3D probability density of hydrogen atomic orbitals and understand their shapes, phase, and quantum numbers.",
+  "theory": "Atomic orbitals are mathematical functions ψ(r,θ,φ) describing the quantum state of an electron. The probability density |ψ|² at each point gives the chance of finding the electron there.\n\nQuantum numbers:\n  n (principal) → energy level\n  ℓ (azimuthal) → orbital shape (0=s, 1=p, 2=d)\n  mₗ (magnetic) → orientation\n\nPhase (sign of ψ): important in bonding — overlap of same-sign lobes = bonding MO; opposite signs = antibonding.\n\nNodes: an orbital has n − ℓ − 1 radial nodes and ℓ angular nodes.",
+  "apparatus": [
+   "Hydrogen-like wave function model",
+   "Monte Carlo probability sampling",
+   "3D point-cloud renderer"
+  ],
+  "variables": [
+   {
+    "name": "Varied",
+    "desc": "Orbital type (quantum numbers n, ℓ, mₗ)"
+   },
+   {
+    "name": "Observed",
+    "desc": "Shape, lobes, nodes, phase distribution"
+   }
+  ]
+ },
+ "surface-plotter": {
+  "aim": "To plot and explore surfaces z = f(x, y) in 3D and identify their shape, critical points, and symmetry properties.",
+  "theory": "A 3D surface z = f(x, y) assigns a height value to each point in the xy-plane. Key features:\n\n• Critical points: where ∂f/∂x = 0 and ∂f/∂y = 0\n  - Local minima: bowl-shaped (second derivative test positive definite)\n  - Local maxima: dome-shaped\n  - Saddle points: f curves up in one direction, down in the other\n• Contours (level curves): f(x,y) = c, the shape of the colourmap bands\n• The colour gradient follows the chosen colormap from minimum (cool) to maximum (warm) z.",
+  "apparatus": [
+   "Virtual function plotter",
+   "Parametric mesh renderer",
+   "3D OrbitControls camera"
+  ],
+  "variables": [
+   {
+    "name": "Domain",
+    "desc": ""
+   }
+  ]
+ },
+ "orbital-mechanics": {
+  "aim": "To simulate n-body gravitational systems and investigate orbital shapes, Kepler's laws, and energy conservation in multi-body interactions.",
+  "theory": "Newton's law of gravitation: F = G·m₁·m₂/r². In a two-body system, orbits are conic sections (ellipses, parabolas, or hyperbolas).\n\nKepler's Laws:\n  1st: Orbits are ellipses with the central mass at one focus\n  2nd: Equal areas swept in equal time (conserved angular momentum)\n  3rd: T² ∝ a³ (period² proportional to semi-major axis³)\n\nFigure-8: A special periodic solution to the three-body problem discovered by Chenciner & Montgomery (2000) where three equal masses chase each other on a figure-8 shaped curve — an exact periodic orbit stable under perturbation.\n\nLeapfrog (Verlet) integration is used for time-reversible, energy-conserving simulation.",
+  "apparatus": [
+   "N-body Verlet integrator",
+   "Three.js 3D renderer",
+   "Orbital trail visualiser"
+  ],
+  "variables": [
+   {
+    "name": "Varied",
+    "desc": "Preset scenario (Earth, Planets, Figure-8, Binary)"
+   },
+   {
+    "name": "Observed",
+    "desc": "Orbital shapes, relative speeds, gravitational interactions"
+   }
+  ]
+ },
+ "electric-field": {
+  "aim": "To visualise the 3D electric field produced by point charges and investigate how charge arrangement affects field direction and magnitude.",
+  "theory": "Coulomb's Law: F = k·q₁·q₂/r² (k ≈ 8.99×10⁹ N·m²/C²)\nElectric field: E = F/q = k·Q/r² (N/C)\nSuperposition principle: the net field at any point is the vector sum of contributions from all charges.\n\nField lines:\n• Start on positive charges, end on negative\n• Density indicates field strength\n• Direction: force on a positive test charge\n• Arrow colour: blue (weak) → red (strong)\n\nEquipotential surfaces are perpendicular to field lines everywhere.",
+  "apparatus": [
+   "Virtual point charge model",
+   "3D arrow-field renderer",
+   "Interactive charge placement"
+  ],
+  "variables": [
+   {
+    "name": "Varied",
+    "desc": "Number, sign, and position of point charges"
+   },
+   {
+    "name": "Observed",
+    "desc": "Field arrow directions and magnitudes"
+   }
+  ]
+ },
+ "rutherford-scattering": {
+  "aim": "To investigate the structure of the atom by observing the deflection of alpha particles fired at a thin gold foil, reproducing Geiger & Marsden (1909).",
+  "theory": "Alpha particles (charge +2e, 5.5 MeV from Am-241) are fired at a 400 nm gold foil (Z=79).\n\nRutherford scattering formula: θ = 2·arctan(a/2b)\nwhere: a = k·Z₁·Z₂·e²/T ≈ 41.3 fm (closest-approach distance, head-on)\nb = impact parameter (perpendicular distance from nucleus)\n\nResults:\n• Most particles pass straight through → atom is mostly empty space\n• Small fraction deflected → nuclear charge concentrated in a tiny region\n• Very few backscattered → nucleus is very small (<10 fm)\n\nThis disproved Thomson's \"plum pudding\" model and established the nuclear model.",
+  "apparatus": [
+   "Virtual Am-241 alpha source (5.5 MeV)",
+   "Gold foil (400 nm, Z=79)",
+   "ZnS circular detection screen",
+   "3D OrbitControls camera"
+  ],
+  "variables": [
+   {
+    "name": "Varied",
+    "desc": "Impact parameter b (uniform area distribution)"
+   },
+   {
+    "name": "Observed",
+    "desc": "Scattering angle θ — categorised into 4 classes"
+   }
+  ]
+ },
+ "fractional-distillation": {
+  "aim": "To separate crude oil into usable fractions using fractional distillation, based on boiling point differences of hydrocarbon mixtures.",
+  "theory": "Crude oil is a complex mixture of hydrocarbons. It is heated to ~400°C and passes into a fractionating column where a temperature gradient exists: hot (400°C) at the bottom, cool (~20°C) at the top.\n\nSeparation principle:\n• Vapours rise up the column and cool down\n• Each fraction condenses at the temperature matching its boiling point\n• Shorter chains → weaker van der Waals forces → lower boiling point → collect higher\n\nThis is a continuous industrial process — crude enters, fractions exit constantly.",
+  "apparatus": [
+   "Virtual fractionating column",
+   "Furnace heating crude oil to 400°C",
+   "8 fraction collection points"
+  ],
+  "variables": [
+   {
+    "name": "Height in column",
+    "desc": "Determines temperature and fraction collected"
+   },
+   {
+    "name": "Chain length",
+    "desc": "Determines boiling point and fraction identity"
+   }
+  ]
+ },
+ "cathode-ray": {
+  "aim": "To investigate the properties of cathode rays, demonstrate they are negatively charged particles, and measure the charge-to-mass ratio e/m.",
+  "theory": "J.J. Thomson's 1897 experiment established the existence of the electron.\n\nKey steps:\n1. EHT accelerates electrons from cathode through the anode hole\n2. Vacuum needed — electrons scatter off air molecules in <1 mm at atmospheric pressure\n3. Undeflected beam → travels in straight lines\n4. E-field deflection → beam bends toward + plate → cathode rays carry negative charge\n5. B-field deflection → perpendicular bending → particles have mass\n6. Balance both: qE = qvB → v = E/B (beam speed)\n7. With v: qE = mv²/r → e/m = v/(Br) ≈ 1.76×10¹¹ C/kg\n\nThis value is 1836× greater than the proton's q/m, confirming electrons are sub-atomic.",
+  "apparatus": [
+   "Virtual CRT with EHT supply",
+   "Evacuated glass tube",
+   "Deflecting plates (E field)",
+   "Helmholtz coils (B field)",
+   "Phosphorescent ZnS screen"
+  ],
+  "variables": [
+   {
+    "name": "Varied",
+    "desc": "Vacuum level, accelerating voltage, E-field, B-field strength"
+   },
+   {
+    "name": "Measured",
+    "desc": "Beam deflection angle on screen"
+   }
+  ]
+ },
+ "electrolysis": {
+  "aim": "To decompose water into hydrogen and oxygen using an electric current, and verify the 2:1 volume ratio.",
+  "theory": "Electrolysis uses electrical energy to drive non-spontaneous chemical reactions.\n\nIn the electrolysis of dilute H₂SO₄:\n• Cathode (−): Water is REDUCED → H₂ gas (bubbles appear faster)\n• Anode (+): Water is OXIDISED → O₂ gas (bubbles appear at half the rate)\n\nStoichiometry requires H₂:O₂ = 2:1 by moles AND by volume (at same T, P).\n\nThis proves water is H₂O, not some other ratio.",
+  "apparatus": [
+   "Virtual H-tube electrolysis apparatus",
+   "DC power supply (3–12 V)",
+   "Dilute sulfuric acid electrolyte",
+   "Carbon electrodes"
+  ],
+  "variables": [
+   {
+    "name": "Independent",
+    "desc": "Voltage, current"
+   },
+   {
+    "name": "Dependent",
+    "desc": "Volume of gas at each electrode"
+   }
+  ]
+ },
+ "rate-of-reaction": {
+  "aim": "To investigate how acid concentration and temperature affect the rate of reaction between calcium carbonate and hydrochloric acid.",
+  "theory": "Rate of reaction = change in quantity / time taken.\n\nFor CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂:\n\nConcentration effect:\n• Higher [HCl] → more frequent collisions → faster rate\n• Doubling concentration ≈ doubles rate (first order)\n\nTemperature effect:\n• Higher T → more kinetic energy → more successful collisions\n• Arrhenius equation: k = Ae^(-Ea/RT)\n• Rate roughly doubles per 10°C rise\n\nMeasured by: volume of CO₂ collected vs time",
+  "apparatus": [
+   "Virtual conical flask",
+   "Marble chips (CaCO₃)",
+   "Hydrochloric acid (0.5–3.0 M)",
+   "Gas syringe / measuring cylinder",
+   "Stopwatch",
+   "Water bath (20–60°C)"
+  ],
+  "variables": [
+   {
+    "name": "Independent",
+    "desc": "HCl concentration, temperature"
+   },
+   {
+    "name": "Dependent",
+    "desc": "Volume of CO₂ per unit time"
+   }
+  ]
+ },
+ "rusting": {
+  "aim": "To investigate the conditions required for rusting (corrosion of iron), and the effect of salt as an accelerant.",
+  "theory": "Rusting is the electrochemical corrosion of iron:\n\nOverall: 4Fe + 3O₂ + 6H₂O → 4Fe(OH)₃ → 2Fe₂O₃·xH₂O\n\nBoth water AND oxygen are required — neither alone causes rusting.\n\nSalt: NaCl dissolves in water to give Na⁺ and Cl⁻ ions, which increase the electrolyte conductivity, speeding up the electrochemical reactions and dramatically increasing the corrosion rate.\n\nPrevention methods:\n• Physical barrier (paint, oil, grease)\n• Sacrificial protection (zinc coating — galvanising)\n• Stainless steel (Cr₂O₃ passive layer)",
+  "apparatus": [
+   "Iron nail",
+   "Variable moisture environment",
+   "Oxygen control",
+   "Salt solution (NaCl)"
+  ],
+  "variables": [
+   {
+    "name": "Independent",
+    "desc": "Moisture, O₂ level, salt concentration"
+   },
+   {
+    "name": "Dependent",
+    "desc": "Degree of rusting (mass change, visual)"
+   },
+   {
+    "name": "Controlled",
+    "desc": "Temperature, nail material, surface area"
+   }
+  ]
+ },
+ "balancing-equations": {
+  "aim": "To apply the law of conservation of mass by balancing chemical equations using correct stoichiometric coefficients.",
+  "theory": "The law of conservation of mass states that atoms are neither created nor destroyed in a chemical reaction — only rearranged.\n\nTo balance an equation:\n1. Write the unbalanced equation\n2. Count atoms of each element on each side\n3. Adjust coefficients (whole numbers only — never change subscripts)\n4. Verify that all atom counts match\n\nThe balanced equation gives the mole ratio for calculations (stoichiometry).",
+  "apparatus": [
+   "Virtual equation balancer",
+   "6 reaction types: combustion, formation, displacement",
+   "Atom tally checker"
+  ],
+  "variables": [
+   {
+    "name": "Trial",
+    "desc": "Adjust +/− coefficients until all atoms balance"
+   },
+   {
+    "name": "Check",
+    "desc": "Atom count table shows which elements are unbalanced"
+   }
+  ]
+ },
+ "optics-ray": {
+  "aim": "To locate the image formed by a lens or spherical mirror.",
+  "theory": "Using the Cartesian sign convention, a lens obeys 1/v − 1/u = 1/f and a mirror 1/v + 1/u = 1/f.",
+  "apparatus": [
+   "Optical bench",
+   "Lens or mirror",
+   "Object pin",
+   "Screen"
+  ]
+ },
+ "cell-osmosis": {
+  "aim": "To observe the movement of water across a semi-permeable membrane.",
+  "theory": "Water moves from the side with lower solute concentration to the side with higher solute concentration.",
+  "apparatus": [
+   "Semi-permeable membrane",
+   "U-tube",
+   "Sugar solutions",
+   "Water"
+  ]
+ },
+ "photosynthesis": {
+  "aim": "To find which factor limits the rate of photosynthesis.",
+  "theory": "The rate is limited by whichever of light, carbon dioxide or temperature is in shortest supply (Blackman).",
+  "apparatus": [
+   "Pondweed",
+   "Lamp",
+   "Sodium hydrogencarbonate",
+   "Thermometer"
+  ]
+ },
+ "gas-laws": {
+  "aim": "To study how pressure, volume and temperature of a gas are related.",
+  "theory": "Boyle: PV constant at fixed T. Charles: V/T constant at fixed P. Gay-Lussac: P/T constant at fixed V. Together PV = nRT.",
+  "apparatus": [
+   "Gas syringe",
+   "Pressure gauge",
+   "Water bath",
+   "Thermometer"
+  ]
+ },
+ "magnetic-field": {
+  "aim": "To map the magnetic field of magnets and current-carrying conductors.",
+  "theory": "Field lines leave a north pole and enter a south pole. Current also produces a field, with direction given by the right-hand rule.",
+  "apparatus": [
+   "Bar magnets",
+   "Solenoid",
+   "Power supply",
+   "Iron filings or compass"
+  ]
+ },
+ "doppler-effect": {
+  "aim": "To study how the observed frequency changes when a source moves.",
+  "theory": "For a moving source and a stationary observer f′ = f / (1 ∓ M), where M is source speed divided by wave speed. It is minus when approaching and plus when receding.",
+  "apparatus": [
+   "Moving sound source",
+   "Microphone",
+   "Frequency meter"
+  ]
+ },
+ "enzyme-kinetics": {
+  "aim": "To study the effect of substrate, pH, temperature and inhibitors on enzyme activity.",
+  "theory": "Michaelis-Menten: v = Vmax[S] / (Km + [S]). Competitive inhibitors raise the apparent Km; non-competitive inhibitors lower the apparent Vmax.",
+  "apparatus": [
+   "Enzyme solution",
+   "Substrate",
+   "Buffers",
+   "Water bath",
+   "Colorimeter"
+  ]
+ },
+ "reaction-rates": {
+  "aim": "To study the effect of concentration, temperature and a catalyst on reaction rate.",
+  "theory": "Arrhenius: k = A e^(−Ea/RT). For this second-order model, rate = k[A]².",
+  "apparatus": [
+   "Reaction flask",
+   "Water bath",
+   "Stopwatch",
+   "Catalyst"
+  ]
+ },
+ "galvanic-cell": {
+  "aim": "To measure the EMF of an electrochemical cell.",
+  "theory": "Oxidation happens at the anode and reduction at the cathode. E°cell = E°cathode − E°anode. The salt bridge keeps both half-cells neutral.",
+  "apparatus": [
+   "Two metal electrodes",
+   "Ion solutions",
+   "Salt bridge",
+   "Voltmeter"
+  ]
+ },
+ "capacitor": {
+  "aim": "To study the charging and discharging of a capacitor through a resistor.",
+  "theory": "The time constant is τ = RC. Charging: V = V0(1 − e^(−t/τ)). Discharging: V = V0 e^(−t/τ).",
+  "apparatus": [
+   "Capacitor",
+   "Resistor",
+   "DC supply",
+   "Voltmeter",
+   "Stopwatch"
+  ]
+ },
+ "function-plotter": {
+  "aim": "To graph a function and locate its roots.",
+  "theory": "A root is a value of x where f(x) = 0. The derivative gives the gradient of the curve.",
+  "apparatus": [
+   "Graph plotter"
+  ]
+ },
+ "statistics-viz": {
+  "aim": "To compare the shape, mean and spread of probability distributions.",
+  "theory": "Normal is continuous with mean μ and variance σ². Binomial has mean np and variance np(1−p). Poisson has mean and variance λ.",
+  "apparatus": [
+   "Graphing tool"
+  ]
+ },
+ "geometry-explorer": {
+  "aim": "To construct figures and measure lengths, radii and areas.",
+  "theory": "Distance = √((x2−x1)² + (y2−y1)²). Polygon area follows from the shoelace formula.",
+  "apparatus": [
+   "Geometry canvas"
+  ]
+ },
+ "mitosis": {
+  "aim": "To identify the stages of mitotic cell division.",
+  "theory": "Mitosis produces two genetically identical daughter nuclei: prophase, metaphase, anaphase and telophase, followed by cytokinesis.",
+  "apparatus": [
+   "Microscope",
+   "Onion root tip slide",
+   "Acetocarmine stain"
+  ]
+ },
+ "genetics-punnett": {
+  "aim": "To predict offspring ratios from a genetic cross.",
+  "theory": "Each parent passes on one allele per gene. A dominant allele masks a recessive one.",
+  "apparatus": [
+   "Punnett square"
+  ]
+ },
+ "thermodynamics": {
+  "aim": "To compare heat, work and internal energy change for isothermal, isobaric, isochoric and adiabatic processes of an ideal gas.",
+  "theory": "The first law of thermodynamics states Q = ΔU + W. For an ideal gas PV = nRT and ΔU = nCvΔT. The work done by the gas is the area under the P-V curve. In an adiabatic process PV^γ is constant.",
+  "apparatus": [
+   "Cylinder with movable piston",
+   "1 mol of ideal gas",
+   "Pressure gauge",
+   "Thermometer"
+  ],
+  "variables": [
+   {
+    "name": "Independent",
+    "desc": "Process type and final volume or temperature"
+   },
+   {
+    "name": "Dependent",
+    "desc": "Q, W and ΔU"
+   },
+   {
+    "name": "Controlled",
+    "desc": "Amount of gas and initial state"
+   }
+  ]
+ },
+ "beam-statics": {
+  "aim": "To find the support reactions of a loaded beam and draw its shear force and bending moment diagrams.",
+  "theory": "A beam at rest satisfies ΣF = 0 and ΣM = 0. The shear force at a section is the sum of vertical forces on one side of it, and dM/dx = V, so the bending moment is greatest where the shear force changes sign or at a fixed end.",
+  "apparatus": [
+   "Beam",
+   "Point load",
+   "Uniformly distributed load"
+  ],
+  "variables": [
+   {
+    "name": "Independent",
+    "desc": "Loads, load position and span"
+   },
+   {
+    "name": "Dependent",
+    "desc": "Reactions, shear force and bending moment"
+   }
+  ]
+ },
+ "vector-fields": {
+  "aim": "To visualise the direction and strength of two-dimensional vector fields.",
+  "theory": "A vector field assigns a vector to every point. Streamlines follow the vectors; divergence measures spreading and curl measures rotation.",
+  "apparatus": [
+   "Field visualiser"
+  ]
+ }
+}

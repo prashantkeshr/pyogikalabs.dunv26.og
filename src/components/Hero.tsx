@@ -1,3 +1,4 @@
+import { LABS } from '@/data/labs';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FlaskConical } from 'lucide-react';
 import { useEffect, useRef, useState, useCallback } from 'react';
@@ -116,7 +117,7 @@ export default function Hero() {
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-[-80px] right-[8%] w-[500px] h-[500px] rounded-full opacity-10"
           style={{ background: 'radial-gradient(circle, #fb923c 0%, transparent 70%)' }} />
-        <div className="absolute bottom-[-100px] left-[2%] w-[380px] h-[380px] rounded-full opacity-7"
+        <div className="absolute bottom-[-100px] left-[2%] w-[380px] h-[380px] rounded-full opacity-[0.07]"
           style={{ background: 'radial-gradient(circle, #60a5fa 0%, transparent 70%)' }} />
       </div>
 
@@ -145,7 +146,7 @@ export default function Hero() {
               </Link>
             </div>
             <div className="flex gap-8">
-              {[['16','Labs planned'],['4','Live now · Free'],['0','Logins needed']].map(([n,l])=>(
+              {[[String(LABS.filter(l => l.available).length),'Labs live · Free'],[String(new Set(LABS.map(l => l.subject)).size),'Subjects'],['0','Logins needed']].map(([n,l])=>(
                 <div key={l}><div className="text-2xl font-bold font-head text-white">{n}</div><div className="text-xs text-slate-500 mt-0.5">{l}</div></div>
               ))}
             </div>

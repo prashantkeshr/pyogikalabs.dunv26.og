@@ -53,7 +53,7 @@ interface LabMeta {
   educationalLevel: string;
 }
 
-const LAB_META: Record<string, LabMeta> = {
+export const LAB_META: Record<string, LabMeta> = {
   'pendulum': {
     name: 'Pendulum Lab',
     subject: 'Physics',

@@ -16,7 +16,7 @@ const STEPS = [
   { title:'Apply an electric field', body:'Switch on the deflecting plates. The beam bends toward the positive plate — proving cathode rays carry negative charge.' },
   { title:'Apply a magnetic field', body:'Switch off E, switch on B. The beam bends perpendicular to the field — confirming particles with charge and mass (not EM waves).' },
   { title:'Balance both fields',   body:'Apply both E and B adjusted so the beam goes straight. At balance: qE = qvB, so v = E/B. This measures the beam speed.' },
-  { title:'Measure e/m',           body:'With v known, switch off B and measure deflection d. Then: e/m = 2dV/B²L² ≈ 1.76×10¹¹ C/kg. This identifies them as electrons.' },
+  { title:'Measure e/m',           body:'With v known, switch off B and measure deflection d. Then: e/m = 2yE/(B²L²), where y is the deflection, E the plate field and L the plate length, ≈ 1.76×10¹¹ C/kg. This identifies them as electrons.' },
 ];
 
 export default function CathodeRaySim(): React.ReactElement {
@@ -141,12 +141,12 @@ export default function CathodeRaySim(): React.ReactElement {
           let y = 0;
           if (x > -0.9 && x < 0.9) {
             const t2 = (x+0.9)/1.8;
-            y = netDeflect * 0.35 * t2*t2;
+            y = netDeflect * 0.1 * t2*t2;
           } else if (x >= 0.9) {
             // After plates: linear extension
-            const atPlateExit = netDeflect * 0.35;
+            const atPlateExit = netDeflect * 0.1;
             const extraX = x - 0.9;
-            y = atPlateExit + netDeflect * 0.25 * extraX / 2.9;
+            y = atPlateExit + (2 * atPlateExit / 1.8) * extraX; // straight along the exit slope
           }
           posA.array[i*3] = x; posA.array[i*3+1] = y; posA.array[i*3+2] = 0;
         }
@@ -163,7 +163,7 @@ export default function CathodeRaySim(): React.ReactElement {
 
         // Screen glow position
         if (screenGlowRef.current) {
-          screenGlowRef.current.position.y = netDeflect * 0.35;
+          screenGlowRef.current.position.y = netDeflect * 0.422;
           (screenGlowRef.current.material as THREE.MeshBasicMaterial).opacity = 0.9;
         }
       } else if (screenGlowRef.current) {

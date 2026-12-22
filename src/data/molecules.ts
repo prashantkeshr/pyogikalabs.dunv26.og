@@ -56,9 +56,9 @@ export const MOLECULES: Molecule[] = [
     lonePairs: '1 on N',
     atoms: [
       { element: 'N', position: [0, 0.25, 0],          radius: 0.65, color: '#4169e1' },
-      { element: 'H', position: [0.95, -0.3, 0],       radius: 0.42, color: '#e8e8e8' },
-      { element: 'H', position: [-0.47, -0.3, 0.82],   radius: 0.42, color: '#e8e8e8' },
-      { element: 'H', position: [-0.47, -0.3, -0.82],  radius: 0.42, color: '#e8e8e8' },
+      { element: 'H', position: [0.93, -0.12, 0],       radius: 0.42, color: '#e8e8e8' },
+      { element: 'H', position: [-0.465, -0.12, 0.805],   radius: 0.42, color: '#e8e8e8' },
+      { element: 'H', position: [-0.465, -0.12, -0.805],  radius: 0.42, color: '#e8e8e8' },
     ],
     bonds: [
       { from: 0, to: 1, order: 1 },

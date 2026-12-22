@@ -5,7 +5,7 @@ import LabReport from '@/components/LabReport';
 
 type Preset = 'earth'|'planets'|'figure8'|'binary';
 
-const G = 1, EPS = 0.3, TRAIL_MAX = 350, SUB_STEPS = 8, DT = 0.0015;
+const G = 1, TRAIL_MAX = 350, SUB_STEPS = 8, DT = 0.0015;
 
 interface Body {
   pos: THREE.Vector3; vel: THREE.Vector3; acc: THREE.Vector3;
@@ -45,9 +45,9 @@ const PRESETS: Record<Preset, { bodies: () => Body[]; camPos: [number,number,num
     label: 'Figure-8',
     camPos: [0,10,14],
     bodies: () => [
-      mkBody( 2.9,-0.72,0, 0.93/2*2, 0.86/2*2,0, 1, 0xF97316, 0.28),
-      mkBody(-2.9, 0.72,0, 0.93/2*2, 0.86/2*2,0, 1, 0x06B6D4, 0.28),
-      mkBody( 0,   0,   0,-0.93*2,  -0.86*2,  0, 1, 0xA855F7, 0.28),
+      mkBody( 2.91,-0.72926,0,  0.26917, 0.24962,0, 1, 0xF97316, 0.28),
+      mkBody(-2.91, 0.72926,0,  0.26917, 0.24962,0, 1, 0x06B6D4, 0.28),
+      mkBody( 0,    0,      0, -0.53834,-0.49924,0, 1, 0xA855F7, 0.28),
     ],
   },
   binary: {
@@ -61,12 +61,12 @@ const PRESETS: Record<Preset, { bodies: () => Body[]; camPos: [number,number,num
   },
 };
 
-function stepPhysics(bodies: Body[]) {
+function stepPhysics(bodies: Body[], eps: number) {
   for (const b of bodies) b.acc.set(0,0,0);
   for (let i=0;i<bodies.length;i++) {
     for (let j=i+1;j<bodies.length;j++) {
       const r = bodies[j].pos.clone().sub(bodies[i].pos);
-      const d2 = r.lengthSq() + EPS*EPS;
+      const d2 = r.lengthSq() + eps*eps;
       const d = Math.sqrt(d2);
       const f = G / d2;
       const rn = r.divideScalar(d);
@@ -100,6 +100,8 @@ export default function OrbitalMechanicsSim(): React.ReactElement {
   const mountRef = useThreeScene(
     ({ scene, onFrame }) => {
       const bodies = PRESETS[preset].bodies();
+    // softening would break up the delicate figure-8 orbit
+    const eps = preset === 'figure8' ? 0.01 : 0.3;
 
       // Starfield
       const starGeo = new THREE.BufferGeometry();
@@ -133,7 +135,7 @@ export default function OrbitalMechanicsSim(): React.ReactElement {
       onFrame((_, dt) => {
         if (pauseRef.current) return;
         const steps = Math.round(SUB_STEPS * speedRef.current);
-        for (let s = 0; s < Math.max(1, steps); s++) stepPhysics(bodies);
+        for (let s = 0; s < Math.max(1, steps); s++) stepPhysics(bodies, eps);
 
         const statArr: typeof stats = [];
         for (const b of bodies) {

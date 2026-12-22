@@ -17,6 +17,7 @@ export default function PendulumSim() {
   const rafRef    = useRef<number>(0);
   const stateRef  = useRef({ theta: Math.PI / 4, omega: 0 });
   const trailRef  = useRef<Array<[number, number]>>([]);
+  const thetaRef  = useRef<HTMLSpanElement>(null);
 
   const [running, setRunning]   = useState(true);
   const [length, setLength]     = useState(1.4);
@@ -63,7 +64,7 @@ export default function PendulumSim() {
       const W = canvas.width / window.devicePixelRatio;
       const H = canvas.height / window.devicePixelRatio;
       const pivotX = W / 2, pivotY = H * 0.12;
-      const L = length * (H * 0.72);
+      const L = (length / 2.5) * (H * 0.72);
 
       // Physics update
       if (running) {
@@ -74,6 +75,7 @@ export default function PendulumSim() {
       }
 
       const { theta } = stateRef.current;
+      if (thetaRef.current) thetaRef.current.textContent = `${(theta * 180 / Math.PI).toFixed(1)}°`;
       const bobX = pivotX + Math.sin(theta) * L;
       const bobY = pivotY + Math.cos(theta) * L;
       const bobR = Math.max(14, W * 0.038);
@@ -189,8 +191,8 @@ export default function PendulumSim() {
             className="w-full accent-blue-400" />
         </div>
         <div>
-          <div className="text-xs text-slate-400 mb-1">Period: <span className="text-blue-300 font-mono">{period.toFixed(2)} s</span></div>
-          <div className="text-xs text-slate-400">θ: <span className="text-blue-300 font-mono">{(stateRef.current.theta * 180 / Math.PI).toFixed(1)}°</span></div>
+          <div className="text-xs text-slate-400 mb-1">Period (small angle): <span className="text-blue-300 font-mono">{period.toFixed(2)} s</span></div>
+          <div className="text-xs text-slate-400">θ: <span ref={thetaRef} className="text-blue-300 font-mono">45.0°</span></div>
         </div>
         <div>
           <label className="text-xs text-slate-400 mb-1 block">Gravity</label>

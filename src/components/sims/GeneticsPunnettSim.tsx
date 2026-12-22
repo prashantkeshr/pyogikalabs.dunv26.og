@@ -86,7 +86,7 @@ export default function GeneticsPunnettSim() {
   };
 
   const diCounts: Record<string, number> = { '++': 0, '+−': 0, '−+': 0, '−−': 0 };
-  for (const { a, b, c, d } of diOffspring) diCounts[diPhen(a, b, c, d)]++;
+  for (const { a, b, c, d } of diOffspring) diCounts[diPhen(a, c, b, d)]++;
 
   const cellColor = (g: Genotype) => {
     if (g[0] === trait.domAllele && g[1] === trait.domAllele) return '#1a3a1a'; // homozygous dominant
@@ -206,7 +206,7 @@ export default function GeneticsPunnettSim() {
       ) : (
         <div className="space-y-4">
           <div className="text-sm text-slate-400 text-center bg-slate-900/40 rounded-xl p-3 border border-slate-800">
-            Dihybrid cross: {trait.name} ({trait.domAllele}/{trait.recAllele}) × {traitB.name} ({traitB.domAllele}/{traitB.recAllele}) — Classic 9:3:3:1 ratio for independent assortment
+            Dihybrid cross: {TRAITS[0].name} ({TRAITS[0].domAllele}/{TRAITS[0].recAllele}) × {traitB.name} ({traitB.domAllele}/{traitB.recAllele}) — Classic 9:3:3:1 ratio for independent assortment
           </div>
           <div className="overflow-x-auto">
             <div className="inline-block min-w-full">

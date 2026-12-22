@@ -67,7 +67,8 @@ export default function FractionalDistillationSim(): React.ReactElement {
     FRACTIONS.forEach((f, i) => {
       const y = f.height * COLUMN_H - COLUMN_H/2;
       const pGeo = new THREE.CylinderGeometry(0.07, 0.07, 1.6, 12); pGeo.rotateZ(Math.PI/2);
-      scene.add(Object.assign(new THREE.Mesh(pGeo, new THREE.MeshStandardMaterial({ color:0x445566, metalness:0.6 })), { position: new THREE.Vector3(1.6, y, 0) }));
+      const pipe = new THREE.Mesh(pGeo, new THREE.MeshStandardMaterial({ color:0x445566, metalness:0.6 }));
+      pipe.position.set(1.6, y, 0); scene.add(pipe);
       const fMat = new THREE.MeshStandardMaterial({ color:f.color, transparent:true, opacity:0.75, roughness:0.2 });
       const flask = new THREE.Mesh(new THREE.SphereGeometry(0.22,16,16), fMat);
       flask.position.set(2.65, y, 0); scene.add(flask); flaskMeshes.push(flask);

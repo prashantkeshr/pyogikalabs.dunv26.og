@@ -26,7 +26,7 @@ export default function PhotosynthesisSim() {
     const cf = Math.min(1, c / 0.04);
     const tf = t <= 5 ? 0.05 : t <= 40 ? (t - 5) / 35 : Math.max(0, 1 - (t - 40) / 20);
     const minVal = Math.min(lf, cf, tf);
-    if (minVal < 0.05) return 'none';
+    if (minVal <= 0) return 'none';
     if (lf === minVal) return 'light';
     if (cf === minVal) return 'co2';
     return 'temp';

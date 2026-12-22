@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import { compileExpr } from '@/lib/expr';
 import LabReport from '@/components/LabReport';
 
 const PRESETS = [
@@ -11,24 +12,8 @@ const PRESETS = [
 ];
 
 function parseFn(expr: string): (x: number) => number {
-  const e = expr
-    .replace(/\^/g, '**')
-    .replace(/\bsin\b/g, 'Math.sin')
-    .replace(/\bcos\b/g, 'Math.cos')
-    .replace(/\btan\b/g, 'Math.tan')
-    .replace(/\babs\b/g, 'Math.abs')
-    .replace(/\bsqrt\b/g, 'Math.sqrt')
-    .replace(/\bexp\b/g, 'Math.exp')
-    .replace(/\bln\b/g, 'Math.log')
-    .replace(/\blog\b/g, 'Math.log10')
-    .replace(/\bpi\b/g, 'Math.PI')
-    .replace(/\be\b/g, 'Math.E');
-  try {
-    // eslint-disable-next-line no-new-func
-    return new Function('x', `"use strict"; try { return (${e}); } catch { return NaN; }`) as (x: number) => number;
-  } catch {
-    return () => NaN;
-  }
+  const f = compileExpr(expr, ['x']);
+  return x => f({ x });
 }
 
 export default function FunctionPlotterSim() {
@@ -55,6 +40,7 @@ export default function FunctionPlotterSim() {
     for (let i = 0; i < steps; i++) {
       const x1 = a + i * dx, x2 = x1 + dx;
       const y1 = f(x1), y2 = f(x2);
+      if (y1 === 0 && !roots.some(rx => Math.abs(rx - x1) < 0.01)) roots.push(x1);
       if (isFinite(y1) && isFinite(y2) && y1 * y2 < 0) {
         // Bisection
         let lo = x1, hi = x2;
@@ -63,7 +49,8 @@ export default function FunctionPlotterSim() {
           if (f(lo) * f(mid) <= 0) hi = mid; else lo = mid;
         }
         const r = (lo + hi) / 2;
-        if (!roots.some(rx => Math.abs(rx - r) < 0.01)) roots.push(r);
+        // a sign change across a pole (e.g. 1/x) is not a root
+        if (Math.abs(f(r)) < 1e-3 && !roots.some(rx => Math.abs(rx - r) < 0.01)) roots.push(r);
       }
     }
     return roots;
@@ -240,7 +227,7 @@ export default function FunctionPlotterSim() {
           { label: 'Range', value: `${xMin} to ${xMax}` },
           { label: 'Sign-change roots', value: findRoots(fn, xMin, xMax).map(r => r.toFixed(3)).join(', ') || 'none found' },
         ]}
-        conclusion="Roots are where the graph crosses the x-axis; roots that only touch the axis are not detected by this method."
+        conclusion="Roots are where the graph crosses the x-axis; roots where the graph only touches the axis may be missed by this method."
       />
     </div>
   );

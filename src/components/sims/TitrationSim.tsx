@@ -1,42 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import { calcPH, type AcidBase } from '@/lib/titration';
 import LabReport from '@/components/LabReport';
-
-type AcidBase = 'strong' | 'weak';
-
-function calcPH(volNaOH: number, type: AcidBase, concAcid: number, concBase: number, volAcid: number): number {
-  const molesAcid = concAcid * volAcid / 1000;
-  const molesBase = concBase * volNaOH / 1000;
-  const Ka = type === 'weak' ? 1.8e-5 : 1e10;
-  const totalVol = (volAcid + volNaOH) / 1000;
-
-  if (volNaOH === 0) {
-    if (type === 'weak') {
-      const H = Math.sqrt(Ka * concAcid);
-      return -Math.log10(H);
-    }
-    return -Math.log10(concAcid);
-  }
-
-  const eqVol = molesAcid / concBase * 1000;
-
-  if (volNaOH < eqVol) {
-    const remaining = molesAcid - molesBase;
-    if (type === 'weak') {
-      const ratio = molesBase / remaining;
-      return -Math.log10(Ka) + Math.log10(ratio);
-    }
-    return -Math.log10(remaining / totalVol);
-  }
-
-  if (Math.abs(volNaOH - eqVol) < 0.05) {
-    if (type === 'weak') return 8.72;
-    return 7.0;
-  }
-
-  const excess = molesBase - molesAcid;
-  const pOH = -Math.log10(excess / totalVol);
-  return 14 - pOH;
-}
 
 function getIndicator(pH: number): string {
   if (pH < 3.1) return '#FF4444';

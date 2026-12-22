@@ -33,33 +33,29 @@ const ELEMENTS: Record<number, Element> = {
   20: { name: 'Calcium',    symbol: 'Ca', group: '2',  period: 4, shellConfig: [2,8,8,2],     block: 's' },
 };
 
-function getIonInfo(Z: number, el: Element): string {
-  const outerShell = el.shellConfig[el.shellConfig.length - 1];
-  const maxShell = [2, 8, 18, 32][el.shellConfig.length - 1] ?? 8;
-  if (outerShell === maxShell) return 'Noble gas — stable (0)';
-  if (outerShell <= 3) return `Loses ${outerShell} electron${outerShell > 1 ? 's' : ''} → ${el.symbol}${outerShell}⁺ ion`;
-  const toFill = 8 - outerShell;
-  if (toFill <= 3) return `Gains ${toFill} electron${toFill > 1 ? 's' : ''} → ${el.symbol}${toFill}⁻ ion`;
-  return 'Variable ionic character';
+// neutron numbers of the stable isotopes of elements 1-20
+const STABLE_N: number[][] = [[0,1],[1,2],[3,4],[5],[5,6],[6,7],[7,8],[8,9,10],[10],[10,11,12],[12],[12,13,14],[14],[14,15,16],[16],[16,17,18,20],[18,20],[18,20,22],[20,22],[20,22,23,24,26]];
+
+function getIonInfo(el: Element): string {
+  const outer = el.shellConfig[el.shellConfig.length - 1];
+  const full = el.shellConfig.length === 1 ? 2 : 8;
+  const charge = (n: number) => (n > 1 ? String(n) : '');
+  if (outer === full) return 'Noble gas — stable (0)';
+  if (outer <= 3) return `Loses ${outer} electron${outer > 1 ? 's' : ''} → ${el.symbol}${charge(outer)}⁺ ion`;
+  const gain = 8 - outer;
+  if (gain <= 3) return `Gains ${gain} electron${gain > 1 ? 's' : ''} → ${el.symbol}${charge(gain)}⁻ ion`;
+  return 'Usually shares electrons (covalent)';
 }
 
-function getElecConfig(shells: number[]) {
-  const orbitals = ['1s', '2s', '2p', '3s', '3p', '4s'];
-  const maxInOrbital = [2, 2, 6, 2, 6, 2];
-  const result: string[] = [];
-  let total = 0;
-  for (let i = 0; i < shells.length; i++) {
-    const shellElectrons = shells[i];
-    // simplified: just show s and p
-    if (shellElectrons <= 2) {
-      result.push(`${orbitals[i * 2 < 6 ? i * 2 : i] || (i + 1) + 's'}${shellElectrons}`);
-    } else {
-      result.push(`${orbitals[i * 2 < 6 ? i * 2 : i] || (i + 1) + 's'}2`);
-      result.push(`${orbitals[i * 2 + 1 < 6 ? i * 2 + 1 : i] || (i + 1) + 'p'}${shellElectrons - 2}`);
-    }
-    total += shellElectrons;
-  }
-  return result.join(' ');
+function getElecConfig(z: number) {
+  const orbitals: [string, number][] = [['1s', 2], ['2s', 2], ['2p', 6], ['3s', 2], ['3p', 6], ['4s', 2]];
+  const sup = (k: number) => String(k).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('');
+  let left = z;
+  return orbitals.flatMap(([name, cap]) => {
+    const k = Math.min(cap, left);
+    left -= k;
+    return k > 0 ? [name + sup(k)] : [];
+  }).join(' ');
 }
 
 export default function AtomBuilderSim() {
@@ -69,9 +65,9 @@ export default function AtomBuilderSim() {
   const el = ELEMENTS[protons];
   const massNum = protons + neutrons;
   const valenceElectrons = el?.shellConfig[el.shellConfig.length - 1] ?? 0;
-  const ionInfo = el ? getIonInfo(protons, el) : '';
-  const elecConfig = el ? getElecConfig(el.shellConfig) : '';
-  const isStable = protons <= 83 && neutrons >= protons * 0.9 && neutrons <= protons * 1.6;
+  const ionInfo = el ? getIonInfo(el) : '';
+  const elecConfig = el ? getElecConfig(protons) : '';
+  const isStable = STABLE_N[protons - 1]?.includes(neutrons) ?? false;
 
   const shellRadii = [52, 88, 124, 160];
   const shellColors = ['#60a5fa', '#a78bfa', '#34d399', '#f97316'];

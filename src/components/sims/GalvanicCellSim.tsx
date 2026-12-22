@@ -174,7 +174,7 @@ export default function GalvanicCellSim() {
       ctx.fillStyle = '#f87171'; ctx.font = '11px system-ui'; ctx.textAlign = 'center';
       ctx.fillText(`${pair.anode.split(' ')[0]} → ${pair.anoIon} + 2e⁻`, anoX, beakerY + beakerH + 36);
       ctx.fillStyle = '#4ade80';
-      ctx.fillText(`${pair.catIon} + 2e⁻ → ${pair.cathode.split(' ')[0]}`, catX, beakerY + beakerH + 36);
+      ctx.fillText(pair.catIon === 'Ag⁺' ? '2Ag⁺ + 2e⁻ → 2Ag' : `${pair.catIon} + 2e⁻ → ${pair.cathode.split(' ')[0]}`, catX, beakerY + beakerH + 36);
 
       rafRef.current = requestAnimationFrame(animate);
     };

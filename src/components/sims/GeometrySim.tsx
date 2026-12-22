@@ -43,7 +43,9 @@ export default function GeometrySim() {
       setShapes(prev => prev.filter(s => {
         if (s.type === 'point') return dist(p, s.p) > 15;
         if (s.type === 'line') {
-          const d = s.type === 'line' ? Math.abs((s.b.y - s.a.y) * p.x - (s.b.x - s.a.x) * p.y + s.b.x * s.a.y - s.b.y * s.a.x) / dist(s.a, s.b) : Infinity;
+          const len2 = (s.b.x - s.a.x) ** 2 + (s.b.y - s.a.y) ** 2 || 1;
+          const t = Math.max(0, Math.min(1, ((p.x - s.a.x) * (s.b.x - s.a.x) + (p.y - s.a.y) * (s.b.y - s.a.y)) / len2));
+          const d = dist(p, { x: s.a.x + t * (s.b.x - s.a.x), y: s.a.y + t * (s.b.y - s.a.y) });
           return d > 15;
         }
         if (s.type === 'circle') return Math.abs(dist(p, s.center) - s.r) > 15;
@@ -80,7 +82,9 @@ export default function GeometrySim() {
 
   const handleDblClick = useCallback(() => {
     if (tool === 'polygon' && pending.length >= 3) {
-      setShapes(prev => [...prev, { type: 'polygon', pts: [...pending], closed: true }]);
+      // the two clicks of a double-click add the same vertex twice
+      const pts = pending.filter((p, i) => i === 0 || dist(p, pending[i - 1]) > 5);
+      setShapes(prev => [...prev, { type: 'polygon', pts, closed: true }]);
       setPending([]);
     }
   }, [tool, pending]);

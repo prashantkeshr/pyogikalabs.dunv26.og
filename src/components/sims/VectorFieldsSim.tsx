@@ -15,7 +15,7 @@ const FIELDS: Record<FieldType, FieldDef> = {
   sink: { label: 'Sink', fn: (x, y) => { const r2 = x * x + y * y + 0.1; return [-x / r2, -y / r2]; }, desc: 'Sink field: vectors point toward the origin (like a drain).' },
   source: { label: 'Source', fn: (x, y) => { const r2 = x * x + y * y + 0.1; return [x / r2, y / r2]; }, desc: 'Source field: vectors radiate outward from the origin.' },
   saddle: { label: 'Saddle Point', fn: (x, y) => [x, -y], desc: 'Saddle field: stable along y-axis, unstable along x-axis. Hyperbolic streamlines.' },
-  custom: { label: 'Gravity', fn: (x, y) => { const r = Math.sqrt(x*x + y*y) + 0.5; return [-x/r**2, -y/r**2]; }, desc: 'Gravity-like field: inverse-square attraction to the origin.' },
+  custom: { label: 'Gravity', fn: (x, y) => { const r3 = (x*x + y*y + 0.1) ** 1.5; return [-x/r3, -y/r3]; }, desc: 'Gravity-like field: inverse-square attraction to the origin.' },
 };
 
 export default function VectorFieldsSim() {

@@ -17,8 +17,8 @@ export default function GasLawsSim() {
   const [cvZoom, setCvZoom] = useState(1);
 
   // Fixed values for each law
-  const n = 1; // moles
   const R = 0.082; // L·atm/mol·K
+  const n = 1 / (R * 300); // moles: 1 L of gas at 300 K and 1 atm
 
   const computeDerived = useCallback(() => {
     if (law === 'boyle') {
@@ -142,6 +142,10 @@ export default function GasLawsSim() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
+    // top of the y axis, in litres (or atm for Gay-Lussac)
+    const yMax = law === 'charles' ? Math.max(3, Math.ceil(800 / (300 * pressure)))
+      : law === 'gay-lussac' ? Math.max(3, Math.ceil(800 / (300 * volume)))
+      : law === 'boyle' ? 5 : 6;
     const pad = { l: 45, r: 20, t: 25, b: 40 };
     const gW = W - pad.l - pad.r, gH = H - pad.t - pad.b;
 
@@ -150,7 +154,7 @@ export default function GasLawsSim() {
       const y = pad.t + gH - (i / 5) * gH;
       ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + gW, y); ctx.stroke();
       ctx.fillStyle = '#475569'; ctx.font = '9px system-ui'; ctx.textAlign = 'right';
-      ctx.fillText(`${(i * 20).toFixed(0)}`, pad.l - 3, y + 3);
+      ctx.fillText(`${((i * yMax) / 5).toFixed(1)}`, pad.l - 3, y + 3);
     }
     ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + gH); ctx.lineTo(pad.l + gW, pad.t + gH); ctx.stroke();
@@ -163,13 +167,13 @@ export default function GasLawsSim() {
       pVals.forEach((pv, i) => {
         const vv = (n * R * temperature) / pv;
         const px = pad.l + ((pv / 5) * gW);
-        const py = pad.t + gH - Math.min(1, vv / 5) * gH;
+        const py = pad.t + gH - Math.min(1, vv / yMax) * gH;
         i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
       });
       ctx.stroke();
       // Current point
       const cpx = pad.l + (pressure / 5) * gW;
-      const cpy = pad.t + gH - Math.min(1, v / 5) * gH;
+      const cpy = pad.t + gH - Math.min(1, v / yMax) * gH;
       ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(cpx, cpy, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#94a3b8'; ctx.font = '11px system-ui'; ctx.textAlign = 'center';
@@ -186,12 +190,12 @@ export default function GasLawsSim() {
         const tv = 100 + (i / 100) * 700;
         const vv = (n * R * tv) / pressure;
         const px = pad.l + ((tv - 100) / 700) * gW;
-        const py = pad.t + gH - Math.min(1, vv / 8) * gH;
+        const py = pad.t + gH - Math.min(1, vv / yMax) * gH;
         i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
       }
       ctx.stroke();
       const cpx = pad.l + ((temperature - 100) / 700) * gW;
-      const cpy = pad.t + gH - Math.min(1, v / 8) * gH;
+      const cpy = pad.t + gH - Math.min(1, v / yMax) * gH;
       ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(cpx, cpy, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#94a3b8'; ctx.font = '11px system-ui'; ctx.textAlign = 'center';
@@ -208,12 +212,12 @@ export default function GasLawsSim() {
         const tv = 100 + (i / 100) * 700;
         const pv = (n * R * tv) / volume;
         const px = pad.l + ((tv - 100) / 700) * gW;
-        const py = pad.t + gH - Math.min(1, pv / 5) * gH;
+        const py = pad.t + gH - Math.min(1, pv / yMax) * gH;
         i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
       }
       ctx.stroke();
       const cpx = pad.l + ((temperature - 100) / 700) * gW;
-      const cpy = pad.t + gH - Math.min(1, p / 5) * gH;
+      const cpy = pad.t + gH - Math.min(1, p / yMax) * gH;
       ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(cpx, cpy, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#94a3b8'; ctx.font = '11px system-ui'; ctx.textAlign = 'center';
@@ -230,7 +234,7 @@ export default function GasLawsSim() {
         const pv = 0.5 + (i / 100) * 4;
         const vv = (n * R * temperature) / pv;
         const px = pad.l + ((pv / 4.5) * gW);
-        const py = pad.t + gH - Math.min(1, vv / 6) * gH;
+        const py = pad.t + gH - Math.min(1, vv / yMax) * gH;
         i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
       }
       ctx.stroke();

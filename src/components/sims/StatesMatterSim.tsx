@@ -24,7 +24,7 @@ export default function StatesMatterSim() {
   const [zoom, setZoom] = useState(1);
 
   const phase = getPhase(temp);
-  const KE = (temp * 0.4).toFixed(1);
+  const KE = ((temp + 273.15) / 273.15).toFixed(2); // proportional to kelvin
 
   useEffect(() => {
     const W = 400, H = 280;
@@ -155,7 +155,7 @@ export default function StatesMatterSim() {
     { label: 'Temperature', value: temp, unit: '°C' },
     { label: 'Pressure', value: pressure.toFixed(1), unit: 'atm' },
     { label: 'Phase', value: phase.charAt(0).toUpperCase() + phase.slice(1) },
-    { label: 'Avg kinetic energy (rel.)', value: KE, unit: 'arb. units' },
+    { label: 'Avg kinetic energy (relative to 0 °C)', value: KE, unit: '×' },
     { label: 'Particle arrangement', value: phase === 'solid' ? 'Regular lattice' : phase === 'liquid' ? 'Close, disordered' : 'Random, far apart' },
     { label: 'Inter-particle forces', value: phase === 'solid' ? 'Strong' : phase === 'liquid' ? 'Moderate' : 'Negligible' },
   ];

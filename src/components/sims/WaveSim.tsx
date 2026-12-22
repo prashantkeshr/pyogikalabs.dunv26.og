@@ -5,6 +5,7 @@ export default function WaveSim() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rafRef    = useRef<number>(0);
   const tRef      = useRef(0);
+  const offRef    = useRef<HTMLCanvasElement | null>(null);
 
   const [freq,   setFreq]   = useState(1.6);
   const [sep,    setSep]    = useState(0.38);
@@ -50,7 +51,7 @@ export default function WaveSim() {
 
       // Build ImageData for interference pattern
       const imgData = ctx.createImageData(Math.floor(W), Math.floor(H));
-      const k = freq * 1.8; // wave number
+      const k = (2 * Math.PI * freq) / 60; // wave number: speed 60 px/s
       const t = tRef.current;
 
       for (let py = 0; py < Math.floor(H); py++) {
@@ -59,8 +60,8 @@ export default function WaveSim() {
           const dx2 = px - s2x, dy2 = py - s2y;
           const r1 = Math.sqrt(dx1 * dx1 + dy1 * dy1);
           const r2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);
-          const v1 = r1 < 2 ? 0 : Math.sin(k * r1 - 2 * Math.PI * freq * t) / Math.max(1, r1 * 0.08);
-          const v2 = r2 < 2 ? 0 : Math.sin(k * r2 - 2 * Math.PI * freq * t + phase) / Math.max(1, r2 * 0.08);
+          const v1 = r1 < 2 ? 0 : Math.sin(k * r1 - 2 * Math.PI * freq * t) / Math.max(1, Math.sqrt(r1 * 0.08));
+          const v2 = r2 < 2 ? 0 : Math.sin(k * r2 - 2 * Math.PI * freq * t + phase) / Math.max(1, Math.sqrt(r2 * 0.08));
           const val = Math.max(-1, Math.min(1, (v1 + v2) * 0.5));
           const idx = (py * Math.floor(W) + px) * 4;
           if (val > 0) {
@@ -75,7 +76,11 @@ export default function WaveSim() {
           imgData.data[idx + 3] = 220;
         }
       }
-      ctx.putImageData(imgData, 0, 0);
+      // putImageData ignores the pixel-ratio scale, so go through a second canvas
+      const off = offRef.current ??= document.createElement('canvas');
+      off.width = imgData.width; off.height = imgData.height;
+      off.getContext('2d')!.putImageData(imgData, 0, 0);
+      ctx.drawImage(off, 0, 0, W, H);
 
       // Draw sources
       for (const [sx, sy] of [[s1x, s1y], [s2x, s2y]]) {

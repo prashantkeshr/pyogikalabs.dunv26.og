@@ -127,20 +127,11 @@ export default function ElectricField3DSim(): React.ReactElement {
         );
       };
 
-      let lastClick = 0;
       const onClick = (e: MouseEvent) => {
-        const now = Date.now();
-        const dbl = now - lastClick < 300;
-        lastClick = now;
-
         raycaster.setFromCamera(getNDC(e), camera);
 
-        if (dbl) {
-          // Double-click: remove charge
-          const hits = raycaster.intersectObjects(chargeGroup.children, false);
-          if (hits.length > 0) { removeById(hits[0].object.userData.chargeId); }
-          return;
-        }
+        const onCharge = raycaster.intersectObjects(chargeGroup.children, false);
+        if (onCharge.length > 0) { removeById(onCharge[0].object.userData.chargeId); return; }
 
         // Single click on ground: add charge
         const hits = raycaster.intersectObject(ground, false);
@@ -196,7 +187,7 @@ export default function ElectricField3DSim(): React.ReactElement {
       </div>
 
       <div className="mt-2 text-xs text-slate-600 italic">
-        Click on the grid to place a charge · Double-click a charge sphere to remove it
+        Click on the grid to place a charge · Click a charge sphere to remove it
       </div>
 
       <LabReport

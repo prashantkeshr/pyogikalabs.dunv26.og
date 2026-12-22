@@ -19,11 +19,12 @@ function repeat(basis: AtomDef[], nx: number, ny: number, nz: number, a: number)
   return out;
 }
 
-const STRUCTURES: Record<StructKey, { atoms: AtomDef[]; bondDist: number; name: string; coordNum: number; latParam: string; desc: string }> = {
+const STRUCTURES: Record<StructKey, { atoms: AtomDef[]; bondDist: number; name: string; coordNum: number; latParam: string; desc: string; cells: number; a: number }> = {
   nacl: {
     name: 'NaCl (Rock Salt)',
     coordNum: 6,
     latParam: '5.64 Å',
+    cells: 2, a: A,
     desc: 'Ionic crystal — alternating Na⁺ and Cl⁻ in face-centred cubic arrangement',
     bondDist: 0.85,
     atoms: repeat([
@@ -41,25 +42,26 @@ const STRUCTURES: Record<StructKey, { atoms: AtomDef[]; bondDist: number; name: 
     name: 'Diamond Cubic',
     coordNum: 4,
     latParam: '3.57 Å',
+    cells: 1, a: A * 1.4,
     desc: 'Covalent crystal — each carbon bonded to 4 others in tetrahedral sp³ geometry',
-    bondDist: 0.47,
+    bondDist: 1.0,
     atoms: repeat([
-      {pos:[0,0,0],           color:0xaaaaaa, r:0.22, label:'C'},
-      {pos:[0.5,0.5,0],       color:0xaaaaaa, r:0.22, label:'C'},
-      {pos:[0.5,0,0.5],       color:0xaaaaaa, r:0.22, label:'C'},
-      {pos:[0,0.5,0.5],       color:0xaaaaaa, r:0.22, label:'C'},
+      // conventional cell: 8 corners, 6 face centres and 4 interior atoms
+      ...([[0,0,0],[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,0,1],[0,1,1],[1,1,1],[0.5,0.5,0],[0.5,0,0.5],[0,0.5,0.5],[0.5,0.5,1],[0.5,1,0.5],[1,0.5,0.5]] as [number,number,number][])
+        .map(pos => ({ pos, color:0xaaaaaa, r:0.22, label:'C' })),
       {pos:[0.25,0.25,0.25],  color:0xcccccc, r:0.22, label:'C'},
       {pos:[0.75,0.75,0.25],  color:0xcccccc, r:0.22, label:'C'},
       {pos:[0.75,0.25,0.75],  color:0xcccccc, r:0.22, label:'C'},
       {pos:[0.25,0.75,0.75],  color:0xcccccc, r:0.22, label:'C'},
-    ], 1, 1, 1, A * 0.95),
+    ], 1, 1, 1, A * 1.4),
   },
   fcc: {
     name: 'FCC Copper',
     coordNum: 12,
     latParam: '3.62 Å',
+    cells: 3, a: A * 0.9,
     desc: 'Metallic crystal — densely packed copper atoms in face-centred cubic structure',
-    bondDist: 0.78,
+    bondDist: 1.05,
     atoms: repeat([
       {pos:[0,0,0],     color:0xe07020, r:0.32, label:'Cu'},
       {pos:[0.5,0.5,0], color:0xe07020, r:0.32, label:'Cu'},
@@ -71,8 +73,9 @@ const STRUCTURES: Record<StructKey, { atoms: AtomDef[]; bondDist: number; name: 
     name: 'BCC Iron',
     coordNum: 8,
     latParam: '2.87 Å',
+    cells: 3, a: A * 0.88,
     desc: 'Metallic crystal — iron atoms at cube corners and body centre',
-    bondDist: 0.98,
+    bondDist: 1.2,
     atoms: repeat([
       {pos:[0,0,0],       color:0x607d8b, r:0.32, label:'Fe'},
       {pos:[0.5,0.5,0.5], color:0x607d8b, r:0.32, label:'Fe'},
@@ -133,8 +136,9 @@ export default function CrystalSim(): React.ReactElement {
       // Unit cell outline
       let cellLine: THREE.LineSegments | null = null;
       if (showCell) {
-        const s = A * 0.5;
-        const pts = [-s,s].flatMap(x => [-s,s].flatMap(y => [-s,s].map(z => [x,y,z])));
+        const lo = (Math.floor((struct.cells - 1) / 2) - struct.cells / 2) * struct.a;
+        const ends = [lo, lo + struct.a];
+        const pts = ends.flatMap(x => ends.flatMap(y => ends.map(z => [x,y,z])));
         const edges = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
         const verts: number[] = [];
         for (const [a,b] of edges) { verts.push(...pts[a], ...pts[b]); }

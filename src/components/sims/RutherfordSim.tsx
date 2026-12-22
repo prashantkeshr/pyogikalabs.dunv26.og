@@ -33,6 +33,7 @@ interface Ptcl {
   end: THREE.Vector3;
   dir: THREE.Vector3;
   cat: 0|1|2|3;
+  demo: boolean;
 }
 
 export default function RutherfordSim(): React.ReactElement {
@@ -141,9 +142,9 @@ export default function RutherfordSim(): React.ReactElement {
       // Random impact parameter (area-uniform)
       let b: number, cat: 0|1|2|3;
       if (cat_override !== undefined) {
-        // seeded spawn for demonstration variety
-        const thresholds = [A_FM/2, A_FM/2/Math.tan(5*Math.PI/180), A_FM/2/Math.tan(0.5*Math.PI/180)];
-        b = thresholds[Math.min(cat_override, 2)] * (0.3 + Math.random()*0.6);
+        // one-off demonstration tracks at 3°, 30° and 120°, left out of the counts
+        const demoAngle = [0, 3, 30, 120][cat_override];
+        b = A_FM / 2 / Math.tan((demoAngle / 2) * Math.PI / 180);
         cat = cat_override;
       } else {
         b = BMAX_FM * Math.sqrt(Math.random());
@@ -205,7 +206,7 @@ export default function RutherfordSim(): React.ReactElement {
       const trailLine = new THREE.Line(tGeo, new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.5 }));
       scene.add(trailLine);
 
-      ptclsRef.current.push({ mesh, trailLine, trailPts: [], phase: 'in', t: 0, start, deflect, end: endPos, dir: dirOut, cat });
+      ptclsRef.current.push({ mesh, trailLine, trailPts: [], phase: 'in', t: 0, start, deflect, end: endPos, dir: dirOut, cat, demo: cat_override !== undefined });
     }
 
     // Seed initial variety
@@ -232,7 +233,7 @@ export default function RutherfordSim(): React.ReactElement {
           p.trailPts.push(pos.clone());
           if (p.t >= 1) {
             spawnFlash(p.end, p.cat, time);
-            countsRef.current[p.cat]++;
+            if (!p.demo) countsRef.current[p.cat]++;
             setCounts([...countsRef.current]);
             p.phase = 'done';
             toRemove.push(p);

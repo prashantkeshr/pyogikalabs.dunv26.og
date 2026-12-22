@@ -17,7 +17,7 @@ export default function EnzymeKineticsSim() {
     // pH effect: bell curve around optimum 7.0
     const phFactor = Math.exp(-0.3 * (p - 7) ** 2);
     // Temperature: increases to ~37°C then denatures
-    const tempFactor = t <= 37 ? (t / 37) ** 1.5 : Math.max(0, 1 - (t - 37) / 30);
+    const tempFactor = t <= 37 ? (t / 37) ** 1.5 : Math.max(0, 1 - (t - 37) / 18);
     const effectiveVmax = vmax * phFactor * tempFactor;
 
     if (inh === 'competitive') {
@@ -54,7 +54,7 @@ export default function EnzymeKineticsSim() {
     ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 2; ctx.stroke();
 
     // Active site (pocket shape)
-    const isDenatured = temp > 55 || Math.abs(ph - 7) > 4;
+    const isDenatured = temp >= 55 || Math.abs(ph - 7) > 4;
     const pocketDepth = isDenatured ? 5 : 25;
     ctx.fillStyle = '#0a1428';
     ctx.beginPath();
@@ -157,7 +157,7 @@ export default function EnzymeKineticsSim() {
     }
 
     // Vmax line
-    const vmaxY = pad.t + gH - (computeRate(1000, ph, temp, 'none') / 100) * gH;
+    const vmaxY = pad.t + gH - (computeRate(1e9, ph, temp, 'none') / 100) * gH;
     ctx.strokeStyle = '#fbbf2444'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
     ctx.beginPath(); ctx.moveTo(pad.l, vmaxY); ctx.lineTo(pad.l + gW, vmaxY); ctx.stroke();
     ctx.setLineDash([]);

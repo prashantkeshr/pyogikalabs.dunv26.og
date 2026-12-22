@@ -39,8 +39,8 @@ export default function CapacitorSim() {
       const v = mode === 'charge' ? vCharge : vDischarge;
       const i = mode === 'charge' ? (V0 - v) / R : v / R;
 
-      historyRef.current.push({ t: elapsed, v });
-      if (historyRef.current.length > 400) historyRef.current.shift();
+      const last = historyRef.current[historyRef.current.length - 1];
+      if (elapsed <= 6 * tau && (!last || elapsed - last.t >= tau / 100)) historyRef.current.push({ t: elapsed, v });
 
       const ctx = canvas.getContext('2d')!;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -123,7 +123,7 @@ export default function CapacitorSim() {
       gCtx.clearRect(0, 0, gW2, gH2);
       const pad = { l: 45, r: 15, t: 25, b: 35 };
       const gW = gW2 - pad.l - pad.r, gH = gH2 - pad.t - pad.b;
-      const maxT = Math.max(elapsed * 1.1, 5 * tau);
+      const maxT = 6 * tau;
 
       gCtx.strokeStyle = '#1e2d47'; gCtx.lineWidth = 1;
       for (let i = 0; i <= 5; i++) {
@@ -232,7 +232,7 @@ export default function CapacitorSim() {
       <div className="bg-slate-900/40 rounded-xl p-4 border border-slate-800 text-sm text-slate-400 flex flex-wrap gap-6">
         <span><span className="text-blue-300 font-mono">τ = RC = {tau.toFixed(3)} s</span></span>
         <span>V(t) = V₀ × (1 − e^(−t/τ))</span>
-        <span>At t=τ: V = {(V0 * 0.632).toFixed(2)} V ({(63.2).toFixed(1)}% of V₀)</span>
+        <span>At t=τ: V = {(V0 * (mode === 'charge' ? 0.632 : 0.368)).toFixed(2)} V ({mode === 'charge' ? '63.2' : '36.8'}% of V₀)</span>
       </div>
 
       <LabReport

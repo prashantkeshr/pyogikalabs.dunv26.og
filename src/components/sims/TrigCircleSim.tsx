@@ -177,7 +177,7 @@ export default function TrigCircleSim() {
     ctx.fillText('sin(θ)', pad.l + 4, pad.t + 12);
     if (showCos) { ctx.fillStyle = '#60a5fa'; ctx.fillText('cos(θ)', pad.l + 54, pad.t + 12); }
     ctx.fillStyle = 'rgba(150,170,200,0.5)'; ctx.textAlign = 'center';
-    ctx.fillText('0°          90°        180°        270°        360°', pad.l + gw / 2, H - pad.b + 18);
+    [0, 180, 360, 540, 720].forEach((d, i) => ctx.fillText(`${d}°`, pad.l + (i / 4) * gw, H - pad.b + 18));
   }, [showCos]);
 
   useEffect(() => { drawCircle(); drawWave(); }, [angle, drawCircle, drawWave]);
@@ -211,7 +211,7 @@ export default function TrigCircleSim() {
     { label: 'sin(θ)', value: sinVal.toFixed(4) },
     { label: 'cos(θ)', value: cosVal.toFixed(4) },
     { label: 'tan(θ)', value: isNaN(tanVal) ? 'undefined' : tanVal.toFixed(4) },
-    { label: 'Quadrant', value: angle < 90 ? 'I (sin+, cos+)' : angle < 180 ? 'II (sin+, cos−)' : angle < 270 ? 'III (sin−, cos−)' : 'IV (sin−, cos+)' },
+    { label: 'Quadrant', value: angle % 90 === 0 ? 'On an axis' : angle < 90 ? 'I (sin+, cos+)' : angle < 180 ? 'II (sin+, cos−)' : angle < 270 ? 'III (sin−, cos−)' : 'IV (sin−, cos+)' },
     { label: 'sin²(θ) + cos²(θ)', value: (sinVal ** 2 + cosVal ** 2).toFixed(6) },
   ];
 

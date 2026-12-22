@@ -150,11 +150,11 @@ export default function ElectrolysisSim(): React.ReactElement {
       }
 
       // Spawn bubbles
-      if (onRef.current) {
+      if (onRef.current && hCollRef.current < 140) { // stop when the hydrogen arm is full
         const rate = spawnRate();
         spawnAccH += rate * dt; spawnAccO += rate * 0.5 * dt;
         while (spawnAccH >= 1) { addBubble('L'); spawnAccH--; hCollRef.current += 0.5; setHCount(Math.round(hCollRef.current)); }
-        while (spawnAccO >= 1) { addBubble('R'); spawnAccO--; oCollRef.current += 0.25; setOCount(Math.round(oCollRef.current)); }
+        while (spawnAccO >= 1) { addBubble('R'); spawnAccO--; oCollRef.current += 0.5; setOCount(Math.round(oCollRef.current)); }
       }
 
       // Draw & update bubbles

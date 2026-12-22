@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useRef } from 'react';
+import { compileExpr } from '@/lib/expr';
 import * as THREE from 'three';
 import { useThreeScene } from '@/hooks/useThreeScene';
 import LabReport from '@/components/LabReport';
@@ -23,15 +24,11 @@ const COLORMAPS: Record<Colormap, ColorFn> = {
 };
 
 function buildFn(expr: string): (x: number, y: number, t: number) => number {
-  const safe = expr
-    .replace(/\bsin\b/g,'Math.sin').replace(/\bcos\b/g,'Math.cos').replace(/\btan\b/g,'Math.tan')
-    .replace(/\bsqrt\b/g,'Math.sqrt').replace(/\babs\b/g,'Math.abs').replace(/\bexp\b/g,'Math.exp')
-    .replace(/\blog\b/g,'Math.log').replace(/\bpow\b/g,'Math.pow').replace(/\bPI\b/g,'Math.PI');
-  if (/window|document|fetch|import|require|eval|Function/.test(safe)) return () => 0;
-  try {
-    // eslint-disable-next-line no-new-func
-    return new Function('x','y','t',`"use strict";try{return +(${safe})||0}catch{return 0}`) as (x:number,y:number,t:number)=>number;
-  } catch { return () => 0; }
+  const f = compileExpr(expr, ['x', 'y', 't'], { log: Math.log }); // log is natural log here
+  return (x, y, t) => {
+    const z = f({ x, y, t });
+    return Number.isFinite(z) ? z : 0;
+  };
 }
 
 function buildMesh(fn: (x:number,y:number,t:number)=>number, range: number, res: number, cmap: Colormap, t=0) {

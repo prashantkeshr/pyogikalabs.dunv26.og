@@ -170,8 +170,8 @@ export default function ProjectileSim() {
     setRunning(true);
     const dt = 0.016;
     const step = () => {
-      const t = tRef.current;
-      if (t > tof + dt) {
+      const t = Math.min(tRef.current, tof);
+      if (tRef.current > tof + dt) {
         setRunning(false);
         return;
       }

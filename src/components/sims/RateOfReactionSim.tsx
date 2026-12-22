@@ -30,6 +30,7 @@ export default function RateOfReactionSim(): React.ReactElement {
   const dataRef  = useRef<DataPoint[]>([]);
   const finRef   = useRef(false);
   const pRef     = useRef<Particle[]>([]);
+  const initRef  = useRef<() => void>(() => {});
   const rafRef   = useRef(0);
   const MAX_GAS  = 100;
 
@@ -55,6 +56,7 @@ export default function RateOfReactionSim(): React.ReactElement {
       pRef.current = ps;
     };
     initParticles();
+    initRef.current = initParticles;
 
     const drawFlask = () => {
       const liqH = 90 * (1-gasRef.current/MAX_GAS);
@@ -134,14 +136,14 @@ export default function RateOfReactionSim(): React.ReactElement {
 
       // Update elapsed
       if (runRef.current && !finRef.current) {
-        elRef.current += dt*0.016*16/1000; // seconds
+        elRef.current += dt*0.016; // dt counts 16 ms frames
         setElapsed(Math.round(elRef.current));
         const rate = CONC_RATE[concRef.current] * TEMP_RATE[tempRef.current];
         const dV = rate * dt * 0.04 * (1-gasRef.current/MAX_GAS);
         gasRef.current = Math.min(gasRef.current + dV, MAX_GAS);
         setGasVol(Math.round(gasRef.current));
         if (gasRef.current >= MAX_GAS*0.98) { finRef.current=true; setFinished(true); setRunning(false); }
-        if (Math.round(elRef.current*2)/2 !== Math.round((elRef.current-dt*0.016*16/1000)*2)/2) {
+        if (Math.round(elRef.current*2)/2 !== Math.round((elRef.current-dt*0.016)*2)/2) {
           dataRef.current.push({ time:elRef.current, volume:gasRef.current });
           setData([...dataRef.current]);
         }
@@ -196,13 +198,14 @@ export default function RateOfReactionSim(): React.ReactElement {
     setRunning(false); runRef.current=false;
     elRef.current=0; gasRef.current=0; dataRef.current=[]; finRef.current=false;
     setElapsed(0); setGasVol(0); setData([]); setFinished(false);
-    pRef.current=[];
+    initRef.current();
   };
 
   const CONCS: Concentration[] = ['0.5 M','1.0 M','2.0 M','3.0 M'];
   const TEMPS: Temp[] = ['20°C','30°C','40°C','60°C'];
 
   return (
+    <div className="flex flex-col gap-4">
     <div className="flex flex-col lg:flex-row gap-4">
       <div className="flex-1 min-w-0">
         <div className="relative overflow-hidden rounded-lg max-w-sm mx-auto" style={{ background: '#080d1a' }}>
@@ -260,12 +263,13 @@ export default function RateOfReactionSim(): React.ReactElement {
 
         {data.length>2 && (
           <div className="rounded-xl border border-slate-700/50 bg-slate-800/40 p-3 text-xs">
-            <div className="font-semibold text-slate-500 mb-1.5">Rate</div>
+            <div className="font-semibold text-slate-500 mb-1.5">Average rate</div>
             <div className="font-mono text-green-400">{(gasVol/Math.max(elapsed,1)*60).toFixed(1)} mL/min</div>
           </div>
         )}
       </div>
 
+    </div>
       <LabReport
         labTitle="Rate of Reaction — Marble Chips & HCl"
         aim="To investigate how acid concentration and temperature affect the rate of reaction between calcium carbonate and hydrochloric acid."

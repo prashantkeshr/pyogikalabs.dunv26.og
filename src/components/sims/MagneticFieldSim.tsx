@@ -86,36 +86,38 @@ export default function MagneticFieldSim() {
       const sep = 130;
       const mW = 70, mH = 28;
       const n1x = cx - sep / 2, n2x = cx + sep / 2;
-      const n1IsN = polarity === 'attract'; // left magnet N faces right if attract
-
-      // Field lines
+      // left magnet is S|N; right magnet is S|N to attract, N|S to repel
+      const rightSign = polarity === 'attract' ? 1 : -1;
       const sources = [
-        { x: n1x + (n1IsN ? mW / 2 : -mW / 2), y: cy, sign: n1IsN ? 1 : -1 },
-        { x: n2x + (polarity === 'attract' ? -mW / 2 : mW / 2), y: cy, sign: polarity === 'attract' ? -1 : 1 },
+        { x: n1x - mW / 2, sign: -1 }, { x: n1x + mW / 2, sign: 1 },
+        { x: n2x - mW / 2, sign: -rightSign }, { x: n2x + mW / 2, sign: rightSign },
       ];
 
-      for (let li = 0; li < 12; li++) {
-        const angle = (li / 12) * Math.PI * 2;
-        const src = sources[0];
-        let x = src.x + Math.cos(angle) * 15;
-        let y = cy + Math.sin(angle) * 15;
-        ctx.beginPath(); ctx.moveTo(x, y);
-        ctx.strokeStyle = polarity === 'attract' ? 'rgba(74,222,128,0.6)' : 'rgba(248,113,113,0.6)';
-        ctx.lineWidth = 1.5;
-        for (let s = 0; s < 400; s++) {
-          let bx = 0, by = 0;
-          for (const src2 of sources) {
-            const dx = x - src2.x, dy = y - cy;
-            const r = Math.sqrt(dx * dx + dy * dy) + 1;
-            const fac = src2.sign * sf * 20000 / (r * r * r);
-            bx += fac * dx; by += fac * dy;
+      ctx.strokeStyle = polarity === 'attract' ? 'rgba(74,222,128,0.6)' : 'rgba(248,113,113,0.6)';
+      ctx.lineWidth = 1.5;
+      // trace forwards out of each N pole and backwards out of each S pole
+      for (const src of sources) {
+        for (let li = 0; li < 12; li++) {
+          const angle = (li / 12) * Math.PI * 2 + 0.1;
+          let x = src.x + Math.cos(angle) * 15;
+          let y = cy + Math.sin(angle) * 15;
+          ctx.beginPath(); ctx.moveTo(x, y);
+          for (let s = 0; s < 400; s++) {
+            let bx = 0, by = 0;
+            for (const src2 of sources) {
+              const dx = x - src2.x, dy = y - cy;
+              const r = Math.sqrt(dx * dx + dy * dy) + 1;
+              const fac = src2.sign * sf * 20000 / (r * r * r);
+              bx += fac * dx; by += fac * dy;
+            }
+            const bm = Math.sqrt(bx * bx + by * by) + 1e-9;
+            x += src.sign * (bx / bm) * 4; y += src.sign * (by / bm) * 4;
+            if (x < 5 || x > W - 5 || y < 5 || y > H - 5) break;
+            if (sources.some(o => o.sign !== src.sign && Math.hypot(x - o.x, y - cy) < 8)) break;
+            ctx.lineTo(x, y);
           }
-          const bm = Math.sqrt(bx * bx + by * by) + 1e-9;
-          x += (bx / bm) * 4; y += (by / bm) * 4;
-          if (x < 5 || x > W - 5 || y < 5 || y > H - 5) break;
-          ctx.lineTo(x, y);
+          ctx.stroke();
         }
-        ctx.stroke();
       }
 
       // Draw magnets
@@ -130,8 +132,8 @@ export default function MagneticFieldSim() {
         ctx.fillText(flip ? 'S' : 'N', mx + mW / 4, cy + 5);
         ctx.fillText(flip ? 'N' : 'S', mx - mW / 4, cy + 5);
       };
-      drawMagnet(n1x, !n1IsN);
-      drawMagnet(n2x, polarity === 'attract');
+      drawMagnet(n1x, false);
+      drawMagnet(n2x, polarity === 'repel');
 
       ctx.fillStyle = polarity === 'attract' ? '#4ade80' : '#f87171';
       ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center';

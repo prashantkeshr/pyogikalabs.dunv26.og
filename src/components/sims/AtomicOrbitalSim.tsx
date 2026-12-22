@@ -10,13 +10,13 @@ interface OrbInfo { n: number; l: number; ml: string; label: string; box: number
 const ORBITALS: Record<OrbKey, OrbInfo> = {
   '1s':    { n:1, l:0, ml:'0',  label:'1s',       box:7  },
   '2s':    { n:2, l:0, ml:'0',  label:'2s',       box:18 },
-  '2px':   { n:2, l:1, ml:'±1', label:'2pₓ', box:20 },
-  '2py':   { n:2, l:1, ml:'±1', label:'2pᵧ', box:20 },
-  '2pz':   { n:2, l:1, ml:'0',  label:'2p₂', box:20 },
-  '3dz2':  { n:3, l:2, ml:'0',  label:'3d₂²',  box:30 },
-  '3dxy':  { n:3, l:2, ml:'±2', label:'3dₓᵧ', box:30 },
-  '3dxz':  { n:3, l:2, ml:'±1', label:'3dₓ₂', box:30 },
-  '3dx2y2':{ n:3, l:2, ml:'±2', label:'3dₓ²₋ᵧ²', box:30 },
+  '2px':   { n:2, l:1, ml:'±1', label:'2px', box:20 },
+  '2py':   { n:2, l:1, ml:'±1', label:'2py', box:20 },
+  '2pz':   { n:2, l:1, ml:'0',  label:'2pz', box:20 },
+  '3dz2':  { n:3, l:2, ml:'0',  label:'3dz²',  box:30 },
+  '3dxy':  { n:3, l:2, ml:'±2', label:'3dxy', box:30 },
+  '3dxz':  { n:3, l:2, ml:'±1', label:'3dxz', box:30 },
+  '3dx2y2':{ n:3, l:2, ml:'±2', label:'3dx²−y²', box:30 },
 };
 
 // Wave functions — returns [psi, sign (+1/-1/0 for phase coloring)]

@@ -39,7 +39,7 @@ export default function ReactionRatesSim() {
     // Maxwell-Boltzmann distribution
     const kB = 1.38e-23;
     const m = 4.65e-26; // N₂ mass approx
-    const maxV = 1800;
+    const maxV = 3000;
 
     ctx.strokeStyle = '#1e2d47'; ctx.lineWidth = 1;
     for (let i = 0; i <= 5; i++) {
@@ -89,7 +89,7 @@ export default function ReactionRatesSim() {
 
     // Activation energy threshold
     const Ea = hasCatalyst ? 40000 : 70000;
-    const activationV = Math.sqrt(2 * Ea / (6.022e23) / m) * 1e-3 * 100;
+    const activationV = Math.sqrt(2 * Ea / 6.022e23 / m); // speed whose kinetic energy equals Ea per molecule
     const eaX = pad.l + (activationV / maxV) * gW;
     ctx.strokeStyle = hasCatalyst ? '#4ade80' : '#f87171'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
     ctx.beginPath(); ctx.moveTo(eaX, pad.t); ctx.lineTo(eaX, pad.t + gH); ctx.stroke();

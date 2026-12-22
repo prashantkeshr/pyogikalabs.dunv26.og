@@ -160,7 +160,7 @@ export default function OsmosisSim() {
 
       // Net flow arrow
       const netFlow = rightConc - leftConc;
-      if (Math.abs(netFlow) > 1) {
+      if (netFlow !== 0) {
         const arrowY = H / 2;
         const arrowDir = netFlow > 0 ? 1 : -1; // water moves toward higher conc
         ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3; ctx.setLineDash([]);

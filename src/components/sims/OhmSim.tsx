@@ -132,7 +132,7 @@ export default function OhmSim() {
 
     const pad = { l: 44, r: 20, t: 20, b: 36 };
     const gw = W - pad.l - pad.r, gh = H - pad.t - pad.b;
-    const maxV = 24, maxI = 0.24;
+    const maxV = 24, maxI = Math.ceil((maxV / resistance) * 10) / 10;
 
     // Grid
     ctx.strokeStyle = 'rgba(100,120,160,0.1)'; ctx.lineWidth = 1;

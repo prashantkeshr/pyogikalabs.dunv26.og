@@ -25,7 +25,7 @@ export default function DopplerSim() {
     let lastEmit = 0;
     const emitInterval = 0.5; // seconds between wave fronts
     const SRC_Y = H / 2;
-    const SRC_SPEED = sourceSpeed * 120; // pixels/sec
+    const SRC_SPEED = sourceSpeed * WAVE_SPEED * 160; // pixels/sec
     let srcX = 60;
 
     const animate = (ts: number) => {
@@ -96,7 +96,7 @@ export default function DopplerSim() {
       ctx.fillStyle = '#94a3b8'; ctx.font = '12px system-ui'; ctx.textAlign = 'left';
       ctx.fillText(`Source f₀ = ${waveFreq} Hz`, 20, 25);
       ctx.fillStyle = '#60a5fa';
-      ctx.fillText(`Observer ahead: f = ${fObs.toFixed(0)} Hz`, 20, 42);
+      ctx.fillText(sourceSpeed < 1 ? `Observer ahead: f = ${fObs.toFixed(0)} Hz` : 'Observer ahead: shock wave', 20, 42);
       ctx.fillStyle = '#f87171';
       ctx.fillText(`Observer behind: f = ${fObs2.toFixed(0)} Hz`, 20, 59);
 
@@ -112,11 +112,11 @@ export default function DopplerSim() {
         ctx.strokeStyle = 'rgba(248,113,113,0.5)'; ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(srcX, SRC_Y);
-        ctx.lineTo(srcX - 300, SRC_Y - Math.tan(Math.PI / 2 - coneAngle) * 300);
+        ctx.lineTo(srcX - Math.cos(coneAngle) * 300, SRC_Y - Math.sin(coneAngle) * 300);
         ctx.stroke();
         ctx.beginPath();
         ctx.moveTo(srcX, SRC_Y);
-        ctx.lineTo(srcX - 300, SRC_Y + Math.tan(Math.PI / 2 - coneAngle) * 300);
+        ctx.lineTo(srcX - Math.cos(coneAngle) * 300, SRC_Y + Math.sin(coneAngle) * 300);
         ctx.stroke();
       }
 
@@ -171,7 +171,7 @@ export default function DopplerSim() {
       <div className="grid grid-cols-3 gap-3 text-center">
         {[
           { label: 'Source f₀', val: `${waveFreq} Hz`, color: '#fbbf24' },
-          { label: 'Heard (ahead)', val: `${(waveFreq * (1 / (1 - sourceSpeed))).toFixed(0)} Hz`, color: '#60a5fa' },
+          { label: 'Heard (ahead)', val: sourceSpeed < 1 ? `${(waveFreq / (1 - sourceSpeed)).toFixed(0)} Hz` : 'Shock wave', color: '#60a5fa' },
           { label: 'Heard (behind)', val: `${(waveFreq * (1 / (1 + sourceSpeed))).toFixed(0)} Hz`, color: '#f87171' },
         ].map(({ label, val, color }) => (
           <div key={label} className="bg-slate-900/40 rounded-xl p-3 border border-slate-800">

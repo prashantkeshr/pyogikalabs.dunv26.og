@@ -71,8 +71,8 @@ export default function DNASim(): React.ReactElement {
       for (let i = 0; i < N_PAIRS; i++) {
         const ang = i * Math.PI / 5;
         const y   = i * PITCH - (N_PAIRS * PITCH / 2);
-        pts1.push(new THREE.Vector3( RADIUS * Math.cos(ang), y,  RADIUS * Math.sin(ang)));
-        pts2.push(new THREE.Vector3(-RADIUS * Math.cos(ang), y, -RADIUS * Math.sin(ang)));
+        pts1.push(new THREE.Vector3( RADIUS * Math.cos(ang), y, -RADIUS * Math.sin(ang)));
+        pts2.push(new THREE.Vector3(-RADIUS * Math.cos(ang), y,  RADIUS * Math.sin(ang)));
       }
 
       // ── Backbone tubes ──
@@ -93,8 +93,8 @@ export default function DNASim(): React.ReactElement {
         const y    = i * PITCH - (N_PAIRS * PITCH / 2);
         const p1   = pts1[i];
         const p2   = pts2[i];
-        const b1   = new THREE.Vector3( 0.7 * RADIUS * Math.cos(ang), y,  0.7 * RADIUS * Math.sin(ang));
-        const b2   = new THREE.Vector3(-0.7 * RADIUS * Math.cos(ang), y, -0.7 * RADIUS * Math.sin(ang));
+        const b1   = new THREE.Vector3( 0.7 * RADIUS * Math.cos(ang), y, -0.7 * RADIUS * Math.sin(ang));
+        const b2   = new THREE.Vector3(-0.7 * RADIUS * Math.cos(ang), y,  0.7 * RADIUS * Math.sin(ang));
 
         const pairType = SEQUENCE[i];
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import LabReport from '@/components/LabReport';
 
 type LimitFactor = 'light' | 'co2' | 'temp' | 'none';
 
@@ -225,6 +226,21 @@ export default function PhotosynthesisSim() {
           <div className="text-xs text-slate-500 mt-1">Overall equation</div>
         </div>
       </div>
+
+      <LabReport
+        labTitle="Photosynthesis and Limiting Factors"
+        aim="To find which factor limits the rate of photosynthesis."
+        theory="The rate is limited by whichever of light, carbon dioxide or temperature is in shortest supply (Blackman)."
+        apparatus={['Pondweed', 'Lamp', 'Sodium hydrogencarbonate', 'Thermometer']}
+        observations={[
+          { label: 'Light intensity', value: light, unit: '%' },
+          { label: 'CO₂ concentration', value: (co2 * 100).toFixed(2), unit: '%' },
+          { label: 'Temperature', value: temp, unit: '°C' },
+          { label: 'Relative rate', value: rate.toFixed(1), unit: '%' },
+          { label: 'Limiting factor', value: limitFactor === 'none' ? 'rate is near zero' : limitFactor === 'light' ? 'light' : limitFactor === 'co2' ? 'CO₂' : 'temperature' },
+        ]}
+        conclusion="Raising a factor increases the rate only while that factor is the limiting one."
+      />
     </div>
   );
 }

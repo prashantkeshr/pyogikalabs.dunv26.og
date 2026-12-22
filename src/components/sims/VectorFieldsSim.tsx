@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import LabReport from '@/components/LabReport';
 
 type FieldType = 'linear' | 'rotation' | 'sink' | 'source' | 'saddle' | 'custom';
 
@@ -215,6 +216,18 @@ export default function VectorFieldsSim() {
         {FIELDS[fieldType].desc}
         <span className="ml-3 text-slate-500 text-xs">Color: blue = low magnitude → red = high magnitude</span>
       </div>
+
+      <LabReport
+        labTitle="Vector Fields"
+        aim="To visualise the direction and strength of two-dimensional vector fields."
+        theory="A vector field assigns a vector to every point. Streamlines follow the vectors; divergence measures spreading and curl measures rotation."
+        apparatus={['Field visualiser']}
+        observations={[
+          { label: 'Field', value: FIELDS[fieldType].label },
+          { label: 'Behaviour', value: FIELDS[fieldType].desc },
+        ]}
+        conclusion="The pattern of streamlines shows whether a field has sources, sinks or rotation."
+      />
     </div>
   );
 }

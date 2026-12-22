@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import LabReport from '@/components/LabReport';
 
 export default function WaveSim() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -139,6 +140,19 @@ export default function WaveSim() {
         <span className="flex items-center gap-1.5"><span className="w-3 h-1 inline-block bg-red-400 rounded"></span>Trough</span>
         <span className="ml-auto text-slate-600">Constructive: bright · Destructive: dark</span>
       </div>
+
+      <LabReport
+        labTitle="Wave Interference"
+        aim="To observe interference between waves from two coherent sources."
+        theory="Waves add by superposition. Crest meeting crest is constructive; crest meeting trough is destructive. The pattern depends on wavelength, source separation and phase difference."
+        apparatus={['Ripple tank', 'Two point sources', 'Signal generator']}
+        observations={[
+          { label: 'Frequency', value: freq.toFixed(1), unit: 'Hz' },
+          { label: 'Source separation (fraction of width)', value: sep.toFixed(2) },
+          { label: 'Phase difference', value: `${(phase / Math.PI).toFixed(2)}π rad` },
+        ]}
+        conclusion="Changing frequency, separation or phase moves the bright and dark fringes."
+      />
     </div>
   );
 }

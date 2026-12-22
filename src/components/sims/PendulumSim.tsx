@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import LabReport from '@/components/LabReport';
 
 const GRAVITY_OPTS = [
   { label: 'Earth', value: 9.8, icon: '🌍' },
@@ -225,6 +226,20 @@ export default function PendulumSim() {
           ↺ Reset
         </button>
       </div>
+
+      <LabReport
+        labTitle="Pendulum"
+        aim="To study how the period of a simple pendulum depends on its length and on gravity."
+        theory="For small angles the period is T = 2π√(L/g). It does not depend on the mass of the bob."
+        apparatus={['String', 'Bob', 'Rigid support', 'Stopwatch']}
+        observations={[
+          { label: 'Length', value: length.toFixed(2), unit: 'm' },
+          { label: 'Gravity', value: gravity, unit: 'm/s²' },
+          { label: 'Period (small angle)', value: period.toFixed(2), unit: 's' },
+          { label: 'Damping', value: DAMPING_OPTS[dampIdx].label },
+        ]}
+        conclusion="A longer string or weaker gravity gives a longer period."
+      />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import LabReport from '@/components/LabReport';
 
 export default function CapacitorSim() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -233,6 +234,22 @@ export default function CapacitorSim() {
         <span>V(t) = V₀ × (1 − e^(−t/τ))</span>
         <span>At t=τ: V = {(V0 * 0.632).toFixed(2)} V ({(63.2).toFixed(1)}% of V₀)</span>
       </div>
+
+      <LabReport
+        labTitle="RC Circuit"
+        aim="To study the charging and discharging of a capacitor through a resistor."
+        theory="The time constant is τ = RC. Charging: V = V0(1 − e^(−t/τ)). Discharging: V = V0 e^(−t/τ)."
+        apparatus={['Capacitor', 'Resistor', 'DC supply', 'Voltmeter', 'Stopwatch']}
+        observations={[
+          { label: 'Mode', value: mode },
+          { label: 'Resistance', value: R, unit: 'Ω' },
+          { label: 'Capacitance', value: C, unit: 'μF' },
+          { label: 'Supply voltage', value: V0, unit: 'V' },
+          { label: 'Time constant τ', value: tau.toFixed(3), unit: 's' },
+          { label: 'Voltage after one τ', value: (V0 * (mode === 'charge' ? 1 - Math.exp(-1) : Math.exp(-1))).toFixed(2), unit: 'V' },
+        ]}
+        conclusion="After one time constant a capacitor has covered about 63% of the change."
+      />
     </div>
   );
 }

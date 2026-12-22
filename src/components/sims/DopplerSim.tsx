@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import LabReport from '@/components/LabReport';
 
 export default function DopplerSim() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -184,6 +185,20 @@ export default function DopplerSim() {
         <span className="text-blue-300 font-mono text-base">f_obs = f₀ × v/(v ± vₛ)</span>
         <span className="ml-3">— minus when source approaches (higher pitch), plus when receding (lower pitch)</span>
       </div>
+
+      <LabReport
+        labTitle="Doppler Effect"
+        aim="To study how the observed frequency changes when a source moves."
+        theory="For a moving source and a stationary observer f′ = f / (1 ∓ M), where M is source speed divided by wave speed. It is minus when approaching and plus when receding."
+        apparatus={['Moving sound source', 'Microphone', 'Frequency meter']}
+        observations={[
+          { label: 'Source frequency', value: waveFreq, unit: 'Hz' },
+          { label: 'Source speed', value: sourceSpeed.toFixed(2), unit: 'Mach' },
+          { label: 'Frequency ahead', value: sourceSpeed < 1 ? (waveFreq / (1 - sourceSpeed)).toFixed(0) : 'shock wave', unit: 'Hz' },
+          { label: 'Frequency behind', value: (waveFreq / (1 + sourceSpeed)).toFixed(0), unit: 'Hz' },
+        ]}
+        conclusion="The observed frequency is higher ahead of a moving source and lower behind it."
+      />
     </div>
   );
 }

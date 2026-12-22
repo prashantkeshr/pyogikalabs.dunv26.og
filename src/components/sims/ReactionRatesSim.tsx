@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import LabReport from '@/components/LabReport';
 
 export default function ReactionRatesSim() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -223,6 +224,21 @@ export default function ReactionRatesSim() {
           </div>
         ))}
       </div>
+
+      <LabReport
+        labTitle="Reaction Kinetics"
+        aim="To study the effect of concentration, temperature and a catalyst on reaction rate."
+        theory="Arrhenius: k = A e^(−Ea/RT). For this second-order model, rate = k[A]²."
+        apparatus={['Reaction flask', 'Water bath', 'Stopwatch', 'Catalyst']}
+        observations={[
+          { label: 'Concentration [A]', value: conc.toFixed(2), unit: 'mol/L' },
+          { label: 'Temperature', value: temp, unit: 'K' },
+          { label: 'Catalyst', value: hasCatalyst ? 'yes' : 'no' },
+          { label: 'Activation energy', value: hasCatalyst ? 40 : 70, unit: 'kJ/mol' },
+          { label: 'Rate', value: rate.toExponential(2), unit: 'mol/(L·s)' },
+        ]}
+        conclusion="Higher concentration or temperature, or a catalyst, increases the rate."
+      />
     </div>
   );
 }

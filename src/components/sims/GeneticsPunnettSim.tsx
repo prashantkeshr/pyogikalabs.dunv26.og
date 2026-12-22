@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import LabReport from '@/components/LabReport';
 
 type Allele = 'A' | 'a' | 'B' | 'b' | 'R' | 'r' | 'T' | 't' | 'Y' | 'y';
 type Trait = { name: string; dominant: string; recessive: string; domAllele: Allele; recAllele: Allele };
@@ -79,7 +80,7 @@ export default function GeneticsPunnettSim() {
   }
 
   const diPhen = (a: Allele, b: Allele, c: Allele, d: Allele) => {
-    const domA = a === trait.domAllele || b === trait.domAllele;
+    const domA = a === TRAITS[0].domAllele || b === TRAITS[0].domAllele;
     const domB = c === traitB.domAllele || d === traitB.domAllele;
     return domA && domB ? '++' : domA ? '+−' : domB ? '−+' : '−−';
   };
@@ -255,6 +256,18 @@ export default function GeneticsPunnettSim() {
           </div>
         </div>
       )}
+
+      <LabReport
+        labTitle="Mendelian Genetics"
+        aim="To predict offspring ratios from a genetic cross."
+        theory="Each parent passes on one allele per gene. A dominant allele masks a recessive one."
+        apparatus={['Punnett square']}
+        observations={[
+          { label: 'Cross', value: crossType === 'mono' ? `Monohybrid, ${trait.name}: ${display(parent1)} × ${display(parent2)}` : `Dihybrid: ${display(dip1A)}${display(dip1B)} × ${display(dip2A)}${display(dip2B)}` },
+          { label: 'Phenotype ratio', value: crossType === 'mono' ? `${monoCounts.dominant} dominant : ${monoCounts.recessive} recessive` : `${diCounts['++']} : ${diCounts['+−']} : ${diCounts['−+']} : ${diCounts['−−']}` },
+        ]}
+        conclusion="The ratio follows from the random combination of parental alleles."
+      />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import LabReport from '@/components/LabReport';
 import MoleculeViewer from './MoleculeViewer';
 import { MOLECULES } from '@/data/molecules';
 
@@ -7,6 +8,7 @@ export default function MoleculeViewerFull() {
   const mol = MOLECULES[idx];
 
   return (
+    <>
     <div className="flex flex-col lg:flex-row gap-6">
       {/* Viewer */}
       <div className="flex-1 min-w-0">
@@ -55,5 +57,22 @@ export default function MoleculeViewerFull() {
         </div>
       </div>
     </div>
+
+      <LabReport
+        labTitle="Molecular Geometry (VSEPR)"
+        aim="To relate the shape of a molecule to its electron pairs."
+        theory="VSEPR theory: electron pairs around a central atom repel and arrange as far apart as possible. Lone pairs repel more than bonding pairs."
+        apparatus={['Molecular model kit']}
+        observations={[
+          { label: 'Molecule', value: `${mol.name} (${mol.formula})` },
+          { label: 'Shape', value: mol.shape },
+          { label: 'Bond angle', value: mol.bondAngle },
+          { label: 'Hybridization', value: mol.hybridization },
+          { label: 'Polarity', value: mol.polarity },
+          { label: 'Lone pairs', value: mol.lonePairs },
+        ]}
+        conclusion={`${mol.name} is ${mol.shape.toLowerCase()} and ${mol.polarity.toLowerCase()}.`}
+      />
+    </>
   );
 }

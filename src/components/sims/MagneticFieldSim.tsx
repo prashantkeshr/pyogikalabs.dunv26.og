@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import LabReport from '@/components/LabReport';
 
 type MagMode = 'bar-magnet' | 'two-magnets' | 'solenoid' | 'wire';
 
@@ -289,6 +290,20 @@ export default function MagneticFieldSim() {
         {mode === 'solenoid' && 'A solenoid produces a uniform field inside. Strength B = μ₀nI where n = turns per metre, I = current.'}
         {mode === 'wire' && "A straight current-carrying wire produces concentric circular field lines. Right-hand rule: thumb points in current direction, fingers curl in B direction."}
       </div>
+
+      <LabReport
+        labTitle="Magnetic Field Lines"
+        aim="To map the magnetic field of magnets and current-carrying conductors."
+        theory="Field lines leave a north pole and enter a south pole. Current also produces a field, with direction given by the right-hand rule."
+        apparatus={['Bar magnets', 'Solenoid', 'Power supply', 'Iron filings or compass']}
+        observations={[
+          { label: 'Arrangement', value: mode.replace('-', ' ') },
+          { label: 'Field strength setting', value: strength, unit: '%' },
+          ...(mode === 'two-magnets' ? [{ label: 'Poles facing', value: polarity === 'attract' ? 'unlike' : 'like' }] : []),
+          ...(mode === 'solenoid' || mode === 'wire' ? [{ label: 'Current', value: current, unit: 'A' }] : []),
+        ]}
+        conclusion="Field lines never cross, and they are closest where the field is strongest."
+      />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import LabReport from '@/components/LabReport';
 
 interface Particle { x: number; y: number; vx: number; vy: number; side: 'left' | 'right'; r: number; type: 'water' | 'solute' }
 
@@ -232,6 +233,20 @@ export default function OsmosisSim() {
           <span className="text-blue-300 font-semibold">Semi-permeable membrane</span> — the dashed line. Water molecules (small) pass freely; solute molecules (large) cannot cross.
         </div>
       </div>
+
+      <LabReport
+        labTitle="Osmosis"
+        aim="To observe the movement of water across a semi-permeable membrane."
+        theory="Water moves from the side with lower solute concentration to the side with higher solute concentration."
+        apparatus={['Semi-permeable membrane', 'U-tube', 'Sugar solutions', 'Water']}
+        observations={[
+          { label: 'Left solute concentration', value: leftConc, unit: 'units' },
+          { label: 'Right solute concentration', value: rightConc, unit: 'units' },
+          { label: 'Temperature', value: temp, unit: '°C' },
+          { label: 'Net water movement', value: leftConc === rightConc ? 'none' : leftConc < rightConc ? 'left to right' : 'right to left' },
+        ]}
+        conclusion="Water moves towards the more concentrated solution until the concentrations balance."
+      />
     </div>
   );
 }

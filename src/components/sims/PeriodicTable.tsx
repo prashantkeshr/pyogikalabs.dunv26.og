@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import LabReport from '@/components/LabReport';
 
 interface Element {
   number: number;
@@ -242,6 +243,22 @@ export default function PeriodicTable() {
           <span key={cat} className={`px-2 py-0.5 rounded border capitalize ${cls}`}>{cat}</span>
         ))}
       </div>
+
+      <LabReport
+        labTitle="Periodic Table Trends"
+        aim="To record the properties of an element and relate them to its position."
+        theory="Elements are ordered by atomic number. Elements in a group have similar outer electron configurations and chemistry."
+        apparatus={['Periodic table']}
+        observations={[
+          { label: 'Element', value: selected ? `${selected.name} (${selected.symbol})` : '—' },
+          { label: 'Atomic number', value: selected?.number ?? '—' },
+          { label: 'Atomic mass', value: selected?.mass ?? '—' },
+          { label: 'Configuration', value: selected?.config ?? '—' },
+          { label: 'Period / Group', value: selected ? `${selected.period} / ${selected.group || '—'}` : '—' },
+          { label: 'Electronegativity', value: selected?.en ?? '—' },
+        ]}
+        conclusion="An element's position in the table follows from its electron configuration."
+      />
     </div>
   );
 }

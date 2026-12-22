@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import LabReport from '@/components/LabReport';
 
 type MetalPair = { anode: string; cathode: string; emf: number; anoColor: string; catColor: string; anoIon: string; catIon: string; };
 
@@ -219,6 +220,21 @@ export default function GalvanicCellSim() {
         <span className="text-orange-300 font-semibold">E°cell = E°cathode − E°anode</span>
         <span className="ml-3">Blue dots = electrons in external circuit. Salt bridge maintains electrical neutrality.</span>
       </div>
+
+      <LabReport
+        labTitle="Galvanic Cell"
+        aim="To measure the EMF of an electrochemical cell."
+        theory="Oxidation happens at the anode and reduction at the cathode. E°cell = E°cathode − E°anode. The salt bridge keeps both half-cells neutral."
+        apparatus={['Two metal electrodes', 'Ion solutions', 'Salt bridge', 'Voltmeter']}
+        observations={[
+          { label: 'Anode (oxidation)', value: pair.anode },
+          { label: 'Cathode (reduction)', value: pair.cathode },
+          { label: 'Anode ion', value: pair.anoIon },
+          { label: 'Cathode ion', value: pair.catIon },
+          { label: 'Standard EMF', value: pair.emf.toFixed(2), unit: 'V' },
+        ]}
+        conclusion="Electrons flow through the wire from the anode to the cathode."
+      />
     </div>
   );
 }

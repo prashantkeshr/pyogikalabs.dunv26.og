@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import LabReport from '@/components/LabReport';
 
 const PRESETS = [
   { label: 'Sine', fn: 'sin(x)' },
@@ -228,6 +229,19 @@ export default function FunctionPlotterSim() {
       <div className="bg-slate-900/40 rounded-xl p-3 border border-slate-800 text-xs text-slate-500">
         Supported: sin, cos, tan, abs, sqrt, exp, ln, log, pi, e, +−×/ and ^ for power. E.g. <span className="text-blue-300 font-mono">x^3 - 2*x + 1</span>
       </div>
+
+      <LabReport
+        labTitle="Function Plotter"
+        aim="To graph a function and locate its roots."
+        theory="A root is a value of x where f(x) = 0. The derivative gives the gradient of the curve."
+        apparatus={['Graph plotter']}
+        observations={[
+          { label: 'Function', value: `f(x) = ${expr}` },
+          { label: 'Range', value: `${xMin} to ${xMax}` },
+          { label: 'Sign-change roots', value: findRoots(fn, xMin, xMax).map(r => r.toFixed(3)).join(', ') || 'none found' },
+        ]}
+        conclusion="Roots are where the graph crosses the x-axis; roots that only touch the axis are not detected by this method."
+      />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import LabReport from '@/components/LabReport';
 
 type Phase = 'interphase' | 'prophase' | 'metaphase' | 'anaphase' | 'telophase' | 'cytokinesis';
 
@@ -206,6 +207,18 @@ export default function MitosisSim() {
         <div className="text-sm font-semibold mb-1" style={{ color: PHASE_INFO[phase].color }}>{PHASE_INFO[phase].title}</div>
         <div className="text-sm text-slate-400">{PHASE_INFO[phase].desc}</div>
       </div>
+
+      <LabReport
+        labTitle="Mitosis"
+        aim="To identify the stages of mitotic cell division."
+        theory="Mitosis produces two genetically identical daughter nuclei: prophase, metaphase, anaphase and telophase, followed by cytokinesis."
+        apparatus={['Microscope', 'Onion root tip slide', 'Acetocarmine stain']}
+        observations={[
+          { label: 'Stage observed', value: PHASE_INFO[phase].title },
+          { label: 'What happens', value: PHASE_INFO[phase].desc },
+        ]}
+        conclusion="Each daughter cell receives a full copy of the chromosomes."
+      />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import LabReport from '@/components/LabReport';
 
 type GasLaw = 'boyle' | 'charles' | 'gay-lussac' | 'combined';
 
@@ -28,7 +29,7 @@ export default function GasLawsSim() {
       return { v: (n * R * temperature) / pressure, p: pressure, t: temperature };
     } else if (law === 'gay-lussac') {
       // V fixed, P/T = const → P = P0 * T / T0
-      return { v: volume, p: pressure, t: temperature };
+      return { v: volume, p: (n * R * temperature) / volume, t: temperature };
     } else {
       return { v: (n * R * temperature) / pressure, p: pressure, t: temperature };
     }
@@ -205,14 +206,14 @@ export default function GasLawsSim() {
       ctx.beginPath();
       for (let i = 0; i <= 100; i++) {
         const tv = 100 + (i / 100) * 700;
-        const pv = (pressure * tv) / temperature;
+        const pv = (n * R * tv) / volume;
         const px = pad.l + ((tv - 100) / 700) * gW;
         const py = pad.t + gH - Math.min(1, pv / 5) * gH;
         i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
       }
       ctx.stroke();
       const cpx = pad.l + ((temperature - 100) / 700) * gW;
-      const cpy = pad.t + gH - Math.min(1, pressure / 5) * gH;
+      const cpy = pad.t + gH - Math.min(1, p / 5) * gH;
       ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(cpx, cpy, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#94a3b8'; ctx.font = '11px system-ui'; ctx.textAlign = 'center';
@@ -272,13 +273,13 @@ export default function GasLawsSim() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {[
-          { label: 'Pressure', val: pressure, set: setPressure, min: 0.1, max: 5, step: 0.1, unit: 'atm', color: '#60a5fa', disabled: law === 'charles' },
+          { label: 'Pressure', val: p, set: setPressure, min: 0.1, max: 5, step: 0.1, unit: 'atm', color: '#60a5fa', disabled: law === 'charles' || law === 'gay-lussac' },
           { label: 'Temperature', val: temperature, set: setTemperature, min: 100, max: 800, step: 10, unit: 'K', color: '#f97316', disabled: law === 'boyle' },
           { label: 'Volume (reference)', val: volume, set: setVolume, min: 0.5, max: 4, step: 0.1, unit: 'L', color: '#4ade80', disabled: law !== 'gay-lussac' },
         ].map(({ label, val, set, min, max, step, unit, color, disabled }) => (
           <div key={label} className={`bg-slate-900/60 rounded-xl p-3 border ${disabled ? 'border-slate-800 opacity-40' : 'border-slate-700'}`}>
             <div className="flex justify-between text-sm mb-2">
-              <span className="text-slate-400">{label} {disabled && <span className="text-xs text-slate-600">(fixed)</span>}</span>
+              <span className="text-slate-400">{label} {disabled && <span className="text-xs text-slate-600">({label === 'Pressure' && law === 'gay-lussac' ? 'calculated' : 'fixed'})</span>}</span>
               <span className="font-mono" style={{ color }}>{val.toFixed(1)} {unit}</span>
             </div>
             <input type="range" min={min} max={max} step={step} value={val} onChange={e => set(+e.target.value)}
@@ -289,7 +290,7 @@ export default function GasLawsSim() {
 
       <div className="grid grid-cols-3 gap-3 text-center">
         {[
-          { label: 'P', val: pressure.toFixed(2) + ' atm', color: '#60a5fa' },
+          { label: 'P', val: p.toFixed(2) + ' atm', color: '#60a5fa' },
           { label: 'V', val: v.toFixed(3) + ' L', color: '#4ade80' },
           { label: 'T', val: temperature + ' K', color: '#f97316' },
         ].map(({ label, val, color }) => (
@@ -299,6 +300,21 @@ export default function GasLawsSim() {
           </div>
         ))}
       </div>
+
+      <LabReport
+        labTitle="Gas Laws"
+        aim="To study how pressure, volume and temperature of a gas are related."
+        theory="Boyle: PV constant at fixed T. Charles: V/T constant at fixed P. Gay-Lussac: P/T constant at fixed V. Together PV = nRT."
+        apparatus={['Gas syringe', 'Pressure gauge', 'Water bath', 'Thermometer']}
+        observations={[
+          { label: 'Law studied', value: LAWS.find(l => l.id === law)!.label },
+          { label: 'Pressure', value: p.toFixed(2), unit: 'atm' },
+          { label: 'Volume', value: v.toFixed(2), unit: 'L' },
+          { label: 'Temperature', value: temperature, unit: 'K' },
+          { label: 'PV / T', value: ((p * v) / temperature).toFixed(3), unit: 'L·atm/K' },
+        ]}
+        conclusion="PV/T stays equal to nR for a fixed amount of ideal gas."
+      />
     </div>
   );
 }

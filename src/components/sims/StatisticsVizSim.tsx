@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import LabReport from '@/components/LabReport';
 
 type DistType = 'normal' | 'binomial' | 'poisson';
 
@@ -257,6 +258,21 @@ export default function StatisticsVizSim() {
           </div>
         ))}
       </div>
+
+      <LabReport
+        labTitle="Probability Distributions"
+        aim="To compare the shape, mean and spread of probability distributions."
+        theory="Normal is continuous with mean μ and variance σ². Binomial has mean np and variance np(1−p). Poisson has mean and variance λ."
+        apparatus={['Graphing tool']}
+        observations={[
+          { label: 'Distribution', value: dist },
+          { label: 'Parameters', value: dist === 'normal' ? `μ = ${mu}, σ = ${sigma}` : dist === 'binomial' ? `n = ${n}, p = ${p}` : `λ = ${lambda}` },
+          { label: 'Mean', value: stats.mean.toFixed(3) },
+          { label: 'Variance', value: stats.variance.toFixed(3) },
+          { label: 'Standard deviation', value: stats.std.toFixed(3) },
+        ]}
+        conclusion="The mean sets where the distribution is centred and the variance how widely it spreads."
+      />
     </div>
   );
 }

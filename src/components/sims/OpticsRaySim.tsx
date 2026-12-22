@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import LabReport from '@/components/LabReport';
+import { solveImage } from '@/lib/optics';
 
 type OpticsMode = 'convex-lens' | 'concave-lens' | 'concave-mirror' | 'convex-mirror';
 
@@ -27,22 +29,9 @@ export default function OpticsRaySim() {
     ctx.clearRect(0, 0, W, H);
 
     const cx = W / 2, cy = H / 2;
-    const f = focalLen;
-    const u = -objDist; // object on left
-    const isMirror = mode.includes('mirror');
+    const { u, v, f, m, isMirror, isReal } = solveImage(mode, focalLen, objDist);
     const isConverging = mode === 'convex-lens' || mode === 'concave-mirror';
-    const fSigned = isConverging ? f : -f;
-
-    // Image distance using lens/mirror formula: 1/v - 1/u = 1/f (mirror) or 1/v + 1/u = 1/f (lens)
-    let v: number;
-    if (isMirror) {
-      v = (fSigned * u) / (u + fSigned);
-    } else {
-      v = (fSigned * u) / (u - fSigned);
-    }
-    const m = isMirror ? -v / u : v / u;
     const imgHeight = m * objHeight;
-    const isReal = isMirror ? v < 0 : v > 0;
 
     // Draw background grid
     ctx.strokeStyle = '#1e2d47';
@@ -62,28 +51,25 @@ export default function OpticsRaySim() {
       ctx.fillStyle = '#94a3b8'; ctx.font = '12px system-ui'; ctx.textAlign = 'center';
       ctx.fillText('F', cx + x, cy + 18);
     };
-    drawFocalPoint(fSigned);
-    if (!isMirror) drawFocalPoint(-fSigned);
+    drawFocalPoint(f);
+    if (!isMirror) drawFocalPoint(-f);
 
     // Optical element (lens or mirror)
     if (isMirror) {
-      const mirrorX = cx;
-      const r = Math.abs(f) * 2;
+      const r = focalLen * 2;
+      const half = Math.asin(Math.min(1, (H * 0.35) / r));
       ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 3;
       ctx.beginPath();
-      if (mode === 'concave-mirror') {
-        ctx.arc(mirrorX + r * 0.3, cy, r, Math.PI * 0.75, Math.PI * 1.25);
-      } else {
-        ctx.arc(mirrorX - r * 0.3, cy, r, -Math.PI * 0.25, Math.PI * 0.25);
-      }
+      if (mode === 'concave-mirror') ctx.arc(cx - r, cy, r, -half, half);
+      else ctx.arc(cx + r, cy, r, Math.PI - half, Math.PI + half);
       ctx.stroke();
       // Centre of curvature
       ctx.strokeStyle = '#475569'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
-      ctx.beginPath(); ctx.arc(cx + (mode === 'concave-mirror' ? fSigned * 2 : fSigned * 2), cy, 4, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx + 2 * f, cy, 4, 0, Math.PI * 2); ctx.stroke();
       ctx.setLineDash([]);
     } else {
       ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 3;
-      const lh = Math.min(H * 0.7, Math.abs(fSigned) * 1.5 + 40);
+      const lh = Math.min(H * 0.7, focalLen * 1.5 + 40);
       ctx.beginPath(); ctx.moveTo(cx, cy - lh / 2); ctx.lineTo(cx, cy + lh / 2); ctx.stroke();
       // Arrows on lens
       const arrowDir = isConverging ? 1 : -1;
@@ -113,46 +99,30 @@ export default function OpticsRaySim() {
 
     // Image
     if (isFinite(v) && Math.abs(v) < 2000) {
-      const imgX = isMirror ? cx - v : cx + v;
+      const imgX = cx + v;
       const imgTip = cy - imgHeight;
-      const alpha = isReal ? 1 : 0.5;
-      ctx.globalAlpha = alpha;
+      ctx.globalAlpha = isReal ? 1 : 0.5;
       drawArrow(imgX, imgTip, cy, isReal ? '#f472b6' : '#a78bfa', isReal ? 'Image (real)' : 'Image (virtual)');
       ctx.globalAlpha = 1;
 
-      // Ray 1: parallel to axis → through focal point
-      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.5; ctx.setLineDash([]);
-      ctx.beginPath();
-      ctx.moveTo(objX, cy - objHeight);
-      ctx.lineTo(cx, cy - objHeight);
-      if (isMirror) {
-        ctx.lineTo(imgX, imgTip);
-      } else {
-        ctx.lineTo(isConverging ? imgX : (imgX < cx ? -100 : W + 100), imgTip - (imgTip - (cy - objHeight)) * (isConverging ? 0 : -0.1));
-        if (!isConverging) { ctx.moveTo(cx, cy - objHeight); ctx.lineTo(-100, cy - objHeight - (cy - objHeight - imgTip) * 2); }
-      }
-      ctx.stroke();
-
-      // Ray 2: through center
-      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(objX, cy - objHeight);
-      ctx.lineTo(cx, cy);
-      ctx.lineTo(imgX, imgTip);
-      ctx.stroke();
-
-      // Ray 3: through focal point → parallel after lens
-      ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(objX, cy - objHeight);
-      if (isMirror) {
-        ctx.lineTo(imgX, imgTip);
-      } else {
-        const focalPtX = cx + (isConverging ? -fSigned : fSigned);
-        ctx.lineTo(cx, cy - objHeight); // hits lens
-        ctx.lineTo(isConverging ? W : -100, cy - objHeight); // goes parallel
-      }
-      ctx.stroke();
+      // parallel, central and focal rays: each leaves the element along the line through the image tip
+      const tipY = cy - objHeight;
+      const outX = isMirror ? -100 : W + 100;
+      [[tipY, '#fbbf24'], [cy, '#34d399'], [imgTip, '#c084fc']].forEach(([hit, color]) => {
+        const hitY = hit as number;
+        const slope = (imgTip - hitY) / v;
+        ctx.strokeStyle = color as string; ctx.lineWidth = 1.5; ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.moveTo(objX, tipY);
+        ctx.lineTo(cx, hitY);
+        ctx.lineTo(outX, hitY + slope * (outX - cx));
+        ctx.stroke();
+        if (!isReal) {
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.moveTo(cx, hitY); ctx.lineTo(imgX, imgTip); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      });
     }
 
     // Info panel
@@ -178,6 +148,8 @@ export default function OpticsRaySim() {
     if (canvasRef.current) ro.observe(canvasRef.current);
     return () => ro.disconnect();
   }, [draw]);
+
+  const image = solveImage(mode, focalLen, objDist);
 
   return (
     <div className="space-y-4">
@@ -228,11 +200,27 @@ export default function OpticsRaySim() {
       {/* Formula box */}
       <div className="bg-slate-900/40 rounded-xl p-4 border border-slate-800 text-sm text-slate-400">
         <span className="text-blue-300 font-mono text-base">
-          {mode.includes('lens') ? '1/f = 1/v + 1/u' : '1/f = 1/v + 1/u'}
+          {mode.includes('lens') ? '1/v − 1/u = 1/f' : '1/v + 1/u = 1/f'}
         </span>
-        <span className="ml-4">Magnification m = v/u</span>
-        <span className="ml-4 text-slate-500">|u| = {objDist}, f = {mode.includes('concave') ? '-' : ''}{focalLen}</span>
+        <span className="ml-4">Magnification m = {mode.includes('lens') ? 'v/u' : '−v/u'}</span>
+        <span className="ml-4 text-slate-500">|u| = {objDist}, f = {solveImage(mode, focalLen, objDist).f}</span>
       </div>
+
+      <LabReport
+        labTitle="Ray Optics"
+        aim="To locate the image formed by a lens or spherical mirror."
+        theory="Using the Cartesian sign convention, a lens obeys 1/v − 1/u = 1/f and a mirror 1/v + 1/u = 1/f."
+        apparatus={['Optical bench', 'Lens or mirror', 'Object pin', 'Screen']}
+        observations={[
+          { label: 'Optical element', value: MODES.find(x => x.id === mode)!.label },
+          { label: 'Object distance', value: objDist, unit: 'units' },
+          { label: 'Focal length', value: focalLen, unit: 'units' },
+          { label: 'Image distance v', value: Number.isFinite(image.v) ? image.v.toFixed(1) : 'at infinity' },
+          { label: 'Magnification', value: Number.isFinite(image.m) ? image.m.toFixed(2) : '—' },
+          { label: 'Image nature', value: !Number.isFinite(image.v) ? 'at infinity' : image.isReal ? 'real, inverted' : 'virtual, upright' },
+        ]}
+        conclusion="The position and nature of the image depend on where the object is relative to the focal point."
+      />
     </div>
   );
 }

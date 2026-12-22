@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import LabReport from '@/components/LabReport';
 
 export default function EnzymeKineticsSim() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -225,6 +226,21 @@ export default function EnzymeKineticsSim() {
         <span className="text-emerald-300 font-mono text-base">v = Vmax[S] / (Km + [S])</span>
         <span className="ml-3">Competitive inhibitor ↑ apparent Km. Non-competitive inhibitor ↓ apparent Vmax.</span>
       </div>
+
+      <LabReport
+        labTitle="Enzyme Kinetics"
+        aim="To study the effect of substrate, pH, temperature and inhibitors on enzyme activity."
+        theory="Michaelis-Menten: v = Vmax[S] / (Km + [S]). Competitive inhibitors raise the apparent Km; non-competitive inhibitors lower the apparent Vmax."
+        apparatus={['Enzyme solution', 'Substrate', 'Buffers', 'Water bath', 'Colorimeter']}
+        observations={[
+          { label: 'Substrate concentration', value: substrate, unit: 'μM' },
+          { label: 'pH', value: ph.toFixed(1) },
+          { label: 'Temperature', value: temp, unit: '°C' },
+          { label: 'Inhibitor', value: inhibitor },
+          { label: 'Reaction rate (model Vmax = 100)', value: rate.toFixed(1) },
+        ]}
+        conclusion="Rate rises with substrate towards a maximum and falls away from the optimum pH and temperature."
+      />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import LabReport, { type ReportObs } from '@/components/LabReport';
 
 type Tool = 'point' | 'line' | 'circle' | 'polygon' | 'measure' | 'erase';
 type Pt = { x: number; y: number };
@@ -232,6 +233,18 @@ export default function GeometrySim() {
       <div className="bg-slate-900/40 rounded-xl p-3 border border-slate-800 text-xs text-slate-500">
         Line/Circle: click two points. Polygon: click vertices, double-click or close to finish. Measure: shows segment length. Polygon area shown at centroid.
       </div>
+
+      <LabReport
+        labTitle="Geometry Explorer"
+        aim="To construct figures and measure lengths, radii and areas."
+        theory="Distance = √((x2−x1)² + (y2−y1)²). Polygon area follows from the shoelace formula."
+        apparatus={['Geometry canvas']}
+        observations={[
+          { label: 'Points', value: shapes.filter(x => x.type === 'point').length },
+          ...shapes.flatMap((x, i): ReportObs[] => x.type === 'line' ? [{ label: `Line ${i + 1} length`, value: dist(x.a, x.b).toFixed(1), unit: 'px' }] : x.type === 'circle' ? [{ label: `Circle ${i + 1} radius`, value: x.r.toFixed(1), unit: 'px' }] : x.type === 'polygon' ? [{ label: `Polygon ${i + 1} sides`, value: x.pts.length }] : []),
+        ]}
+        conclusion="Lengths and areas can be found from the coordinates of the vertices."
+      />
     </div>
   );
 }

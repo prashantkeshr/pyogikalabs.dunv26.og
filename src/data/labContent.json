@@ -641,5 +641,78 @@
   "apparatus": [
    "Field visualiser"
   ]
+ },
+ "sorting-algorithms": {
+  "aim": "To compare bubble, selection, insertion and quick sort by counting comparisons and writes.",
+  "theory": "Bubble, selection and insertion sort take time proportional to n² on average. Quick sort splits the list around a pivot and takes about n log n on average, but n² in the worst case. Insertion sort is very fast on data that is already nearly sorted.",
+  "apparatus": [
+   "Sorting visualiser",
+   "Random data set of 30 values"
+  ],
+  "variables": [
+   {
+    "name": "Independent",
+    "desc": "Algorithm"
+   },
+   {
+    "name": "Dependent",
+    "desc": "Comparisons and writes"
+   }
+  ]
+ },
+ "logic-gates": {
+  "aim": "To verify the truth tables of basic logic gates and a full adder.",
+  "theory": "A logic gate gives one output bit from its inputs. NAND and NOR are universal gates: any logic circuit can be built from either alone. A full adder gives Sum = A ⊕ B ⊕ Cin and Carry = A·B + Cin·(A ⊕ B).",
+  "apparatus": [
+   "Virtual logic gates",
+   "Input switches",
+   "Output lamp"
+  ],
+  "variables": [
+   {
+    "name": "Independent",
+    "desc": "Input bits"
+   },
+   {
+    "name": "Dependent",
+    "desc": "Output bit"
+   }
+  ]
+ },
+ "number-systems": {
+  "aim": "To convert numbers between decimal, binary, octal and hexadecimal.",
+  "theory": "In base b each digit is worth a power of b. Decimal converts to another base by repeated division, reading the remainders from last to first. One hexadecimal digit stands for four bits and one octal digit for three.",
+  "apparatus": [
+   "16-bit switch register",
+   "Base converter"
+  ],
+  "variables": [
+   {
+    "name": "Independent",
+    "desc": "Decimal number"
+   },
+   {
+    "name": "Dependent",
+    "desc": "Representation in other bases"
+   }
+  ]
+ },
+ "pathfinding": {
+  "aim": "To compare breadth first search, depth first search and Dijkstra's algorithm on a grid.",
+  "theory": "Breadth first search explores in rings and finds a shortest path when every step costs the same. Depth first search follows one branch as far as it can and may find a long route. Dijkstra's algorithm finds cheapest paths with non-negative weights; with equal weights it behaves like breadth first search.",
+  "apparatus": [
+   "Grid maze",
+   "Search visualiser"
+  ],
+  "variables": [
+   {
+    "name": "Independent",
+    "desc": "Algorithm and wall layout"
+   },
+   {
+    "name": "Dependent",
+    "desc": "Cells visited and path length"
+   }
+  ]
  }
 }

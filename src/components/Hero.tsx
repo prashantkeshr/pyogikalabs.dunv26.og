@@ -135,7 +135,7 @@ export default function Hero() {
               Every concept,<br /><span style={{ color: '#fb923c' }}>an experiment.</span>
             </h1>
             <p className="text-slate-400 text-lg leading-relaxed mb-8 max-w-md">
-              Run the simulation first, then read the equation. Free interactive labs for Physics, Biology, Chemistry, and Math — no login, no download.
+              Run the simulation first, then read the equation. Free interactive labs for science, engineering, computer science and commerce — no login, no download.
             </p>
             <div className="flex flex-wrap gap-3 mb-10">
               <Link to="/labs" className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-semibold font-head transition-all">

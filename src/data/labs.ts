@@ -1,4 +1,6 @@
-export type Subject = 'physics' | 'biology' | 'chemistry' | 'math';
+import { DEPARTMENTS, type Department } from '../labs';
+import type { Subject } from './subjects';
+export type { Subject };
 export type Difficulty = 'Foundation' | 'Intermediate' | 'Advanced';
 
 export interface Lab {
@@ -12,7 +14,7 @@ export interface Lab {
   syllabus: string[];
 }
 
-export const LABS: Lab[] = [
+const BUILT_IN: Lab[] = [
   // Physics
   {
     id: 'pendulum',
@@ -441,3 +443,24 @@ export const LABS: Lab[] = [
     syllabus: ['CBSE', 'JEE', 'B.Tech'],
   },
 ];
+
+const cs = (id: string, title: string, description: string, tags: string[]): Lab =>
+  ({ id, title, subject: 'computer', description, difficulty: 'Intermediate', tags, available: true, syllabus: ['CBSE', 'B.Tech'] });
+
+const INTERACTIVE_CS: Lab[] = [
+  cs('sorting-algorithms', 'Sorting Algorithms', 'Watch bubble, selection, insertion and quick sort and count their work.', ['Algorithms', 'Sorting', 'Complexity']),
+  cs('logic-gates', 'Logic Gates and Adders', 'Toggle inputs, read truth tables and build a full adder.', ['Digital logic', 'Boolean', 'Gates']),
+  cs('number-systems', 'Number System Converter', 'Flip bits and convert between decimal, binary, octal and hex.', ['Binary', 'Hexadecimal', 'Bases']),
+  cs('pathfinding', 'Pathfinding Algorithms', 'Draw walls and compare BFS, DFS and Dijkstra.', ['Graphs', 'BFS', 'Dijkstra']),
+];
+
+const SYLLABUS: Record<Department, string[]> = {
+  mechanical: ['B.Tech', 'Diploma'], civil: ['B.Tech', 'Diploma'], electrical: ['B.Tech', 'Diploma'], electronics: ['B.Tech', 'Diploma'],
+  chemical: ['B.Tech', 'Diploma'], computer: ['CBSE', 'B.Tech'], physics: ['CBSE', 'JEE', 'IB'], chemistry: ['CBSE', 'NEET', 'IB'],
+  biology: ['CBSE', 'NEET', 'IB'], math: ['CBSE', 'JEE', 'IGCSE'], earth: ['CBSE', 'IB'], commerce: ['CBSE', 'IB'],
+};
+
+const FORMULA: Lab[] = (Object.entries(DEPARTMENTS) as [Department, (typeof DEPARTMENTS)[Department]][]).flatMap(([subject, specs]) =>
+  specs.map(s => ({ id: s.id, title: s.title, subject, description: s.description, difficulty: s.difficulty, tags: s.tags, available: true, syllabus: SYLLABUS[subject] })));
+
+export const LABS: Lab[] = [...BUILT_IN, ...INTERACTIVE_CS, ...FORMULA];

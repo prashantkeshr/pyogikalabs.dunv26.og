@@ -8,6 +8,9 @@ const NAV = [
   { label: 'Biology', to: '/labs?subject=biology' },
   { label: 'Chemistry', to: '/labs?subject=chemistry' },
   { label: 'Math',    to: '/labs?subject=math' },
+  { label: 'Mechanical', to: '/labs?subject=mechanical' },
+  { label: 'Electrical', to: '/labs?subject=electrical' },
+  { label: 'Computing', to: '/labs?subject=computer' },
 ];
 
 export default function Header() {
@@ -27,7 +30,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden xl:flex items-center gap-1">
           {NAV.map(n => (
             <Link
               key={n.to}
@@ -55,7 +58,7 @@ export default function Header() {
             Open a lab
           </Link>
           <button
-            className="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="xl:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
             onClick={() => setOpen(o => !o)}
             aria-label="Menu"
           >
@@ -66,7 +69,7 @@ export default function Header() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden border-t border-slate-800 bg-surface py-2 px-4">
+        <div className="xl:hidden border-t border-slate-800 bg-surface py-2 px-4">
           {NAV.map(n => (
             <Link
               key={n.to}

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { FlaskConical } from 'lucide-react';
+import { SUBJECTS, SUBJECT_IDS } from '@/data/subjects';
 
 export default function Footer() {
   return (
@@ -14,7 +15,7 @@ export default function Footer() {
               Prayogika
             </div>
             <p className="text-xs text-slate-500 leading-relaxed max-w-xs">
-              प्रायोगिका — Free interactive science labs for IGCSE, CBSE, JEE/NEET, and IB students. No login. No cost.
+              प्रायोगिका — Free interactive science and engineering labs for school, JEE/NEET, B.Tech and Diploma students. No login. No cost.
             </p>
           </div>
 
@@ -30,11 +31,8 @@ export default function Footer() {
 
           <div>
             <div className="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-3">Subjects</div>
-            <ul className="space-y-2 text-sm">
-              <li><Link to="/labs?subject=physics"   className="text-blue-400/70 hover:text-blue-300 transition-colors">Physics</Link></li>
-              <li><Link to="/labs?subject=biology"   className="text-emerald-400/70 hover:text-emerald-300 transition-colors">Biology</Link></li>
-              <li><Link to="/labs?subject=chemistry" className="text-orange-400/70 hover:text-orange-300 transition-colors">Chemistry</Link></li>
-              <li><Link to="/labs?subject=math"      className="text-violet-400/70 hover:text-violet-300 transition-colors">Mathematics</Link></li>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+              {SUBJECT_IDS.map(id => <li key={id}><Link to={`/labs?subject=${id}`} style={{ color: SUBJECTS[id].color }} className="opacity-70 hover:opacity-100 transition-opacity">{SUBJECTS[id].label}</Link></li>)}
             </ul>
           </div>
         </div>

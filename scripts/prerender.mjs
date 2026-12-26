@@ -6,10 +6,10 @@ const BASE = 'https://practiclelab.dhurta.org';
 const tmp = 'dist/.prerender.mjs';
 
 await build({
-  stdin: { contents: "export { LABS } from './src/data/labs'; export { LAB_META } from './src/hooks/useSEO';", resolveDir: '.', loader: 'ts' },
+  stdin: { contents: "export { LABS } from './src/data/labs'; export { LAB_META } from './src/hooks/useSEO'; export { FORMULA_LABS } from './src/labs'; export { SUBJECTS, SUBJECT_IDS } from './src/data/subjects';", resolveDir: '.', loader: 'ts' },
   bundle: true, format: 'esm', platform: 'node', outfile: tmp, external: ['react'], logLevel: 'warning',
 });
-const { LABS, LAB_META } = await import(`../${tmp}`);
+const { LABS, LAB_META, FORMULA_LABS, SUBJECTS, SUBJECT_IDS } = await import(`../${tmp}`);
 await rm(tmp);
 
 const content = JSON.parse(await readFile('src/data/labContent.json', 'utf8'));
@@ -50,14 +50,14 @@ const link = l => `<li><a href="/lab/${l.id}">${esc(l.title)}</a> ${esc(l.descri
 const list = items => `<ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
 
 function labBody(lab, meta) {
-  const c = content[lab.id];
-  const related = live.filter(l => l.subject === lab.subject && l.id !== lab.id);
+  const c = content[lab.id] ?? FORMULA_LABS[lab.id];
+  const related = live.filter(l => l.subject === lab.subject && l.id !== lab.id).slice(0, 8);
   return `<main><h1>${esc(lab.title)}</h1><p>${esc(meta.description)}</p>${list(meta.teaches)}<p>${esc(lab.syllabus.join(', '))}</p>`
     + `<h2>About the ${esc(lab.title)} experiment</h2><p>${esc(c.aim)}</p><h2>Theory and formulas</h2><p style="white-space:pre-line">${esc(c.theory)}</p>`
     + (notes[lab.id] ? `<p>${esc(notes[lab.id])}</p>` : '')
     + (c.apparatus ? `<h2>Apparatus</h2>${list(c.apparatus)}` : '')
     + (c.variables ? `<h2>Variables</h2>${list(c.variables.map(v => `${v.name}: ${v.desc}`))}` : '')
-    + `<h2>Related ${lab.subject} labs</h2><ul>${related.map(link).join('')}</ul><a href="/labs">All labs</a></main>`;
+    + `<h2>Related ${esc(SUBJECTS[lab.subject].label)} labs</h2><ul>${related.map(link).join('')}</ul><a href="/labs">All labs</a></main>`;
 }
 
 for (const lab of live) {
@@ -90,11 +90,18 @@ await writeFile('dist/labs.html', page({
 }));
 
 // home page: keep its own head tags, add crawlable text and links to every lab
-const subjects = ['physics', 'chemistry', 'biology', 'math'];
 const home = `<main><h1>Prayogika: free interactive science and engineering labs</h1><p>${description}</p>`
-  + subjects.map(s => `<h2>${s[0].toUpperCase() + s.slice(1)} labs</h2><ul>${live.filter(l => l.subject === s).map(link).join('')}</ul>`).join('')
+  + SUBJECT_IDS.map(s => `<h2>${esc(SUBJECTS[s].label)} labs</h2><ul>${live.filter(l => l.subject === s).map(link).join('')}</ul>`).join('')
   + '</main>';
-await writeFile('dist/index.html', shell.replace('<div id="root"></div>', () => `<div id="root">${home}</div>`));
+// the structured list of labs is rebuilt so it always matches the catalogue
+const itemList = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Prayogika interactive labs', url: `${BASE}/labs`, numberOfItems: live.length,
+  itemListElement: live.map((l, i) => ({ '@type': 'ListItem', position: i + 1, name: l.title, url: `${BASE}/lab/${l.id}` })),
+};
+const homeShell = shell.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, block => block.includes('"ItemList"') ? `<script type="application/ld+json">${json(itemList)}</script>` : block);
+const llms = await readFile('public/llms.txt', 'utf8');
+await writeFile('dist/llms.txt', `${llms}\n## All ${live.length} labs\n\n` + live.map(l => `- [${l.title}](${BASE}/lab/${l.id}) (${SUBJECTS[l.subject].label}): ${l.description}`).join('\n') + '\n');
+await writeFile('dist/index.html', homeShell.replace('<div id="root"></div>', () => `<div id="root">${home}</div>`));
 
 // sitemap is generated so it can never miss a lab
 const today = new Date().toISOString().slice(0, 10);

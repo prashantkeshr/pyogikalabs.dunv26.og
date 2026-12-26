@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { LABS } from '../data/labs';
+import { SUBJECTS } from '../data/subjects';
 
 interface SEOProps {
   title?: string;
@@ -53,7 +55,7 @@ interface LabMeta {
   educationalLevel: string;
 }
 
-export const LAB_META: Record<string, LabMeta> = {
+const HAND_WRITTEN_META: Record<string, LabMeta> = {
   'pendulum': {
     name: 'Pendulum Lab',
     subject: 'Physics',
@@ -390,6 +392,15 @@ export const LAB_META: Record<string, LabMeta> = {
     boards: ['CBSE', 'JEE', 'IB'],
     educationalLevel: 'Higher Secondary Education',
   },
+};
+
+// every other lab takes its metadata from the catalogue
+export const LAB_META: Record<string, LabMeta> = {
+  ...Object.fromEntries(LABS.map(l => [l.id, {
+    name: l.title, subject: SUBJECTS[l.subject].label, description: l.description,
+    teaches: l.tags, boards: l.syllabus, educationalLevel: l.syllabus.join(', '),
+  }])),
+  ...HAND_WRITTEN_META,
 };
 
 export function useSEO({ title, description, canonical, keywords }: SEOProps) {

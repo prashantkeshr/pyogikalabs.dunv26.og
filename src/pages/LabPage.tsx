@@ -4,6 +4,10 @@ import { ArrowLeft } from 'lucide-react';
 import { LABS } from '@/data/labs';
 import { useSEO } from '@/hooks/useSEO';
 import LabAbout from '@/components/LabAbout';
+import { SUBJECTS } from '@/data/subjects';
+import { FORMULA_LABS } from '@/labs';
+
+const FormulaLab = lazy(() => import('@/components/FormulaLab'));
 
 const SIMS: Record<string, React.LazyExoticComponent<() => React.ReactElement>> = {
   'pendulum':          lazy(() => import('@/components/sims/PendulumSim')),
@@ -51,13 +55,10 @@ const SIMS: Record<string, React.LazyExoticComponent<() => React.ReactElement>> 
   'thermodynamics':       lazy(() => import('@/components/sims/ThermodynamicsSim')),
   'beam-statics':         lazy(() => import('@/components/sims/BeamStaticsSim')),
   'vector-fields':          lazy(() => import('@/components/sims/VectorFieldsSim')),
-};
-
-const SUBJECT_COLORS: Record<string, string> = {
-  physics:   'text-blue-400 border-blue-500/30 bg-blue-500/10',
-  biology:   'text-emerald-400 border-emerald-500/30 bg-emerald-500/10',
-  chemistry: 'text-orange-400 border-orange-500/30 bg-orange-500/10',
-  math:      'text-violet-400 border-violet-500/30 bg-violet-500/10',
+  'sorting-algorithms':     lazy(() => import('@/components/sims/SortingSim')),
+  'logic-gates':            lazy(() => import('@/components/sims/LogicGatesSim')),
+  'number-systems':         lazy(() => import('@/components/sims/NumberBaseSim')),
+  'pathfinding':            lazy(() => import('@/components/sims/PathfindingSim')),
 };
 
 export default function LabPage() {
@@ -100,6 +101,7 @@ export default function LabPage() {
   }
 
   const Sim = SIMS[lab.id];
+  const spec = FORMULA_LABS[lab.id];
 
   return (
     <main className="max-w-5xl mx-auto px-4 py-8">
@@ -112,8 +114,8 @@ export default function LabPage() {
       <div className="flex flex-wrap items-start gap-3 mb-6">
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2 mb-1.5">
-            <span className={`text-xs font-medium px-2.5 py-0.5 rounded-full border capitalize ${SUBJECT_COLORS[lab.subject]}`}>
-              {lab.subject}
+            <span className={`text-xs font-medium px-2.5 py-0.5 rounded-full border capitalize ${SUBJECTS[lab.subject].badge}`}>
+              {SUBJECTS[lab.subject].label}
             </span>
             <span className="text-xs text-slate-600">{lab.difficulty}</span>
             {lab.syllabus.map(s => (
@@ -127,9 +129,9 @@ export default function LabPage() {
 
       {/* Simulation */}
       <div className="rounded-xl border border-slate-800 bg-surface p-4 sm:p-6 min-h-[560px]">
-        {Sim ? (
+        {Sim || spec ? (
           <Suspense fallback={<div className="h-60 flex items-center justify-center text-slate-500 text-sm">Loading simulation…</div>}>
-            <Sim />
+            {Sim ? <Sim /> : <FormulaLab key={spec.id} spec={spec} />}
           </Suspense>
         ) : (
           <div className="h-60 flex items-center justify-center text-slate-500">Simulation not found</div>

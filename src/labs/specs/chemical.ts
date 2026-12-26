@@ -1,0 +1,28 @@
+import { lab } from '../engine';
+
+export default [
+  lab('reactor-design', 'CSTR and Plug Flow Reactors', 'Advanced', 'Reaction engineering, Conversion, CSTR, PFR', 'Compare two ideal reactors for a first-order reaction.',
+    ['k|Rate constant|1/s|0.001|1|0.001|0.1', 'tau|Residence time|s|1|100|1|20'],
+    ({ k, tau }) => [['PFR conversion', (1 - Math.exp(-k * tau)) * 100, '%'], ['CSTR conversion', k * tau / (1 + k * tau) * 100, '%'], ['Damköhler number', k * tau, '']],
+    ['tau', 0], 'To compare conversion in ideal stirred and plug-flow reactors.', 'For a first-order reaction X(CSTR) = kτ/(1 + kτ) and X(PFR) = 1 − e^(−kτ). The plug-flow reactor always converts more for the same residence time.'),
+  lab('mass-balance', 'Mixer Mass Balance', 'Foundation', 'Process calculations, Mass balance', 'Blend two streams and find the outlet.',
+    ['F1|Stream 1 flow|kg/h|10|1000|10|100', 'x1|Stream 1 solute|%|0|100|1|10', 'F2|Stream 2 flow|kg/h|10|1000|10|50', 'x2|Stream 2 solute|%|0|100|1|40'],
+    ({ F1, x1, F2, x2 }) => [['Outlet solute', (F1 * x1 + F2 * x2) / (F1 + F2), '%'], ['Outlet flow', F1 + F2, 'kg/h'], ['Solute flow', (F1 * x1 + F2 * x2) / 100, 'kg/h']],
+    ['F2', 0], 'To apply a steady-state mass balance to a mixer.', 'Total balance: F₃ = F₁ + F₂. Component balance: F₃x₃ = F₁x₁ + F₂x₂.'),
+  lab('heat-exchanger', 'Counter-Flow Heat Exchanger (LMTD)', 'Advanced', 'Heat transfer, LMTD, Process', 'Size the duty of an exchanger.',
+    ['Thi|Hot inlet|°C|90|180|1|120', 'Tho|Hot outlet|°C|50|85|1|70', 'Tci|Cold inlet|°C|5|30|1|20', 'Tco|Cold outlet|°C|35|75|1|50', 'U|Overall coefficient|W/m²·K|50|2000|50|500', 'A|Area|m²|1|100|1|10'],
+    ({ Thi, Tho, Tci, Tco, U, A }) => { const d1 = Thi - Tco, d2 = Tho - Tci, m = Math.abs(d1 - d2) < 1e-9 ? d1 : (d1 - d2) / Math.log(d1 / d2); return [['Heat duty', U * A * m / 1000, 'kW'], ['Log mean temperature difference', m, 'K'], ['Effectiveness', Math.max(Thi - Tho, Tco - Tci) / (Thi - Tci) * 100, '%']]; },
+    ['A', 0], 'To determine the heat duty of a counter-current exchanger.', 'Q = U·A·ΔTlm with ΔTlm = (ΔT₁ − ΔT₂)/ln(ΔT₁/ΔT₂), where ΔT₁ = Thi − Tco and ΔT₂ = Tho − Tci.'),
+  lab('raoults-law', 'Vapour–Liquid Equilibrium', 'Intermediate', 'Distillation, Raoult law, Volatility', 'See why vapour is richer in the volatile component.',
+    ['x|Liquid mole fraction of A||0|1|0.01|0.4', 'PA|Vapour pressure of A|kPa|20|200|1|101', 'PB|Vapour pressure of B|kPa|5|150|1|39'],
+    ({ x, PA, PB }) => { const P = x * PA + (1 - x) * PB; return [['Vapour mole fraction of A', x * PA / P, ''], ['Total pressure', P, 'kPa'], ['Relative volatility', PA / PB, '']]; },
+    ['x', 0], 'To study ideal binary vapour–liquid equilibrium.', 'Raoult’s law P = xP°A + (1 − x)P°B and Dalton’s law y = xP°A/P. The larger the relative volatility α = P°A/P°B, the easier the separation by distillation.'),
+  lab('settling-velocity', 'Particle Settling (Stokes Law)', 'Advanced', 'Sedimentation, Fluid particle, Separation', 'How fast a small particle settles.',
+    ['d|Particle diameter|µm|1|100|1|20', 'rp|Particle density|kg/m³|1100|8000|100|2600', 'mu|Fluid viscosity|mPa·s|0.5|100|0.5|1'],
+    ({ d, rp, mu }) => { const v = 9.81 * (d * 1e-6) ** 2 * (rp - 1000) / (18 * mu * 1e-3), Re = 1000 * v * d * 1e-6 / (mu * 1e-3); return [['Settling velocity', v * 1000, 'mm/s'], ['Particle Reynolds number', Re, ''], ['Time to settle 1 m', 1 / v / 60, 'min'], ['Stokes law', Re < 1 ? 'Valid' : 'Outside range', '']]; },
+    ['d', 0], 'To determine the terminal settling velocity of fine particles.', 'v = gd²(ρp − ρf)/(18μ), valid for particle Reynolds number below about 1. The fluid here is taken at 1000 kg/m³.'),
+  lab('arrhenius-energy', 'Activation Energy from Two Temperatures', 'Advanced', 'Kinetics, Arrhenius, Activation energy', 'How much faster a reaction runs when heated.',
+    ['Ea|Activation energy|kJ/mol|10|200|1|50', 'T1|First temperature|K|273|373|1|298', 'T2|Second temperature|K|273|500|1|308'],
+    ({ Ea, T1, T2 }) => [['Rate ratio k2 / k1', Math.exp(Ea * 1000 / 8.314 * (1 / T1 - 1 / T2)), '×'], ['Temperature change', T2 - T1, 'K']],
+    ['T2', 0], 'To apply the Arrhenius equation between two temperatures.', 'ln(k₂/k₁) = (Ea/R)(1/T₁ − 1/T₂). Near room temperature a 10 K rise roughly doubles the rate when Ea is about 50 kJ/mol.'),
+];

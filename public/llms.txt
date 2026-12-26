@@ -13,7 +13,7 @@ The platform is designed for secondary students (Class 9-12), higher-secondary s
 
 **Search keywords this platform serves**: interactive science labs, virtual labs online, physics simulation, chemistry virtual lab, biology interactive lab, mechanical engineering lab online, electrical engineering virtual lab, circuit simulation, thermodynamics lab, optics simulation, free practical lab, CBSE virtual labs, JEE preparation, NEET biology lab, IGCSE science simulation, B.Tech lab experiments, diploma practical, online experiment, virtual lab India.
 
-## Available Labs (42 live as of December 2026)
+## Available Labs (155 live as of December 2026; full list at the end of this file)
 
 ### Physics
 - **Pendulum Lab** (`/lab/pendulum`) — Simple harmonic motion. Adjust length, gravity (Earth/Moon/Mars), damping. Live period display. IGCSE, CBSE, JEE.
